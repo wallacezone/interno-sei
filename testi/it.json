@@ -1,0 +1,910 @@
+{
+ "apertura": {
+  "inizio": "Il pianerottolo è buio.\nOdore di soffritto.",
+  "tv": "Nessuno apre. Qualcuno, però, ha abbassato il volume della tv.",
+  "tvAncora": "Il volume scende ancora. Ora la tv non si sente. Si sente qualcuno che ascolta se si sente.",
+  "luceSotto": "Sotto la porta si spegne una luce.",
+  "chiE": "«Chi è?»",
+  "nonAbita": "«All'interno 8 non abita nessuno.»",
+  "undiciGiorni": "Ci abiti da undici giorni.",
+  "dal2009": "«L'abbiamo segnalata nel 2009» dice la voce. «Hanno risposto che non vedevano niente che non andasse.»",
+  "catena": "La porta si apre di quattro centimetri, quanto consente la catena.",
+  "piatto": "Ne esce un piatto di soffritto. La porta si chiude.",
+  "altro": "Un altro piatto.",
+  "cipolla": "La voce chiede se hai ospiti. Poi chiede perché nessuno l'ha invitata.",
+  "nottata": "La signora Tagliavini fa sapere che può andare avanti tutta la notte. Non suona come un'offerta.",
+  "zerbino": "Lasci i piatti davanti all'interno 5.",
+  "cinquePaia": "Ti volti un attimo. I piatti sono vuoti, lavati e impilati. Nessuno ha aperto la porta.",
+  "aderito": "Il primo condomino è dalla tua parte: la famiglia Brambati. Non l'ha mai vista nessuno.",
+  "sfrigola": "Dall'interno 5 comincia a sfrigolare qualcosa. Nessuno gliel'ha chiesto.",
+  "grida1": "Da sotto: «No».",
+  "grida2": "Da sopra: «Dipende».",
+  "grida3": "Dal primo piano una voce anziana chiede se questo ferma in centro.",
+  "dodiciPiatti": "La signora Tagliavini ti vende una lampadina per dodici piatti.",
+  "piattiSuoi": "Le fai notare che sono i suoi. «Appunto» dice.",
+  "etichetta": "Sulla lampadina vecchia l'amministratore, il geometra Cavagna, ha scritto: «Funziona». Era il 2009. Nessuno l'ha contraddetto.",
+  "accende": "La luce si accende.",
+  "megliPrima": "Era meglio prima.",
+  "siVedono": "Ora si vedono quattro porte, cinque paia di scarpe, un geranio morto con dignità e un cartello.",
+  "cartello": "È vietato sostare sul pianerottolo. Chi legge questo cartello sta sostando.",
+  "legge": "Sotto c'è la targa dell'amministratore, che manca dal 2009. Per regolamento lo diventa il primo che cambia una lampadina.",
+  "nome": "Sulla targa c'è già il tuo nome.",
+  "ritorno": "Nessuno apre. La tv, però, resta accesa. È un passo avanti."
+ },
+ "pulsanti": {
+  "suona6": "suona all'interno 6",
+  "suonaAncora": "suona ancora",
+  "suona7": "suona all'interno 7",
+  "dico8": "«l'interno 8»",
+  "dicoLuce": "«è per la luce»",
+  "chiediSoffritto": "chiedi altro soffritto",
+  "lasciaPiatti": "lascia cinque piatti davanti all'interno 5",
+  "grida": "grida «c'è nessuno?» per le scale",
+  "gridaAncora": "grida ancora",
+  "lampadina": "chiedi una lampadina",
+  "svita": "svita quella vecchia",
+  "avvita": "avvita quella nuova",
+  "leggi": "leggi il cartello"
+ },
+ "personaggi": {
+  "gina": {
+   "nome": "Gina",
+   "dove": "Portineria"
+  },
+  "cavagna": {
+   "nome": "il geometra Cavagna",
+   "dove": "Amministratore di prima"
+  },
+  "cantiniere": {
+   "nome": "il cantiniere del 1998",
+   "dove": "Cantina"
+  },
+  "zio": {
+   "nome": "lo zio",
+   "dove": "Ostaggio del 14"
+  },
+  "geranio": {
+   "nome": "il geranio",
+   "dove": "Pianerottolo"
+  }
+ },
+ "condomini": {
+  "1": "Attilio",
+  "2": "l'ingegner Passalacqua",
+  "3": "la signorina Dallapè",
+  "4": "il signor Ferro",
+  "5": "le scarpe dei Brambati",
+  "6": "l'interno 6",
+  "7": "la signora Tagliavini",
+  "9": "la vedova Corradini",
+  "10": "il signor Balestra",
+  "11": "il professor Zuccon",
+  "12": "Bruno",
+  "13": "il signor Olivieri",
+  "14": "i coniugi Marchetti",
+  "15": "il dottor Mezzasalma",
+  "16": "il signor Grandi",
+  "17": "la signora Pellegrinelli",
+  "18": "gli studenti",
+  "19": "il ragionier Bonfanti",
+  "20": "la famiglia Altieri"
+ },
+ "diCondomini": {
+  "1": "di Attilio",
+  "2": "dell'ingegner Passalacqua",
+  "3": "della signorina Dallapè",
+  "4": "del signor Ferro",
+  "5": "delle scarpe dei Brambati",
+  "6": "dell'interno 6",
+  "7": "della signora Tagliavini",
+  "9": "della vedova Corradini",
+  "10": "del signor Balestra",
+  "11": "del professor Zuccon",
+  "12": "di Bruno",
+  "13": "del signor Olivieri",
+  "14": "dei coniugi Marchetti",
+  "15": "del dottor Mezzasalma",
+  "16": "del signor Grandi",
+  "17": "della signora Pellegrinelli",
+  "18": "degli studenti",
+  "19": "del ragionier Bonfanti",
+  "20": "della famiglia Altieri"
+ },
+ "accordo": {
+  "3": "fs",
+  "5": "fp",
+  "7": "fs",
+  "9": "fs",
+  "14": "mp",
+  "17": "fs",
+  "18": "mp",
+  "20": "fs"
+ },
+ "porte": {
+  "1": "Interno 1. Attilio crede di essere sul tram. Ti mostra il biglietto. È valido.",
+  "2": "Interno 2. L'ingegner Passalacqua ti stringe la mano e ne valuta la pressione.",
+  "3": "Interno 3. La signorina Dallapè apre con un elenco. È già a pagina due.",
+  "4": "Interno 4. Il signor Ferro apre la porta per dirti che non te la apre.",
+  "7": "Interno 7. La signora Tagliavini ti apre con un piatto in mano. È da lavare.",
+  "9": "Interno 9. La vedova Corradini apre prima che tu suoni. Ti dice anche cosa stavi per chiederle.",
+  "10": "Interno 10. Il signor Balestra ti offre un caffè. Con il caffè arriva lo scontrino.",
+  "11": "Interno 11. Il professor Zuccon segnala un piccione. Allega fotografia. È lui, travestito da piccione.",
+  "12": "L'interno 12 è un cane. Si chiama Bruno. I documenti sono in regola.",
+  "13": "L'interno 13 è stato rinumerato 12 bis per scaramanzia. Il signor Olivieri è caduto dalle scale due volte, tutte e due per leggere la targa.",
+  "14": "Interno 14. I coniugi Marchetti parlano insieme, dicono la stessa cosa e non sono d'accordo.",
+  "15": "Interno 15. Il dottor Mezzasalma ti visita sulla porta. Stai bene. Ci rimane male.",
+  "16": "Interno 16. Il signor Grandi vive tra gli scatoloni dal 2003. Non ricorda se sta arrivando o andando via.",
+  "17": "Interno 17. La signora Pellegrinelli dice di essere appena rientrata. Nessuno la vede uscire dal 2011.",
+  "18": "Interno 18. Studenti. Dicono di essere in tre. Rispondono in sette.",
+  "19": "Interno 19. Il ragionier Bonfanti ha contato i gradini. Il numero non gli è piaciuto e li ha ricontati.",
+  "20": "Interno 20. La famiglia Altieri ha sentito dei rumori di sotto ed è offesa. Non era stata invitata."
+ },
+ "debolezze": {
+  "1": "Fascicolo Attilio. È sul tram dal 1994. Cerca il pulsante per prenotare la fermata. Finora ha suonato a tutto il quarto piano.",
+  "2": "Fascicolo Passalacqua. Il medico gli ha chiesto della pressione. Ha parlato per un'ora del rubinetto. Vuole solo che qualcuno gli dia ragione.",
+  "3": "Fascicolo Dallapè. Ha scritto l'elenco di chi non legge i suoi elenchi. L'ha distribuito a tutti. Non l'ha letto nessuno.",
+  "4": "Fascicolo Ferro. È contrario a tutto, compreso farsi dire a cosa essere contrario.",
+  "5": "Fascicolo Brambati. In assemblea mandano le scarpe. Se le punte guardano la porta, è un sì. Nessuno controlla chi le gira.",
+  "7": "Fascicolo Tagliavini. Rivuole i piatti del soffritto. Li ha contati. Sa che li hai tu.",
+  "9": "Fascicolo Corradini. Origlia dal 1996 e aspetta solo che qualcuno le chieda cos'ha sentito. Su di te ha già quaranta pagine. Abiti qui da undici giorni.",
+  "10": "Fascicolo Balestra. Non fa niente senza ricevuta. Quella del matrimonio la tiene a portata di mano, nel caso.",
+  "11": "Fascicolo Zuccon. Si traveste da piccione per studiarli da vicino. I piccioni hanno cominciato a studiare lui.",
+  "12": "Fascicolo Bruno. È un cane. Punti deboli: tutti.",
+  "13": "Fascicolo Olivieri. Tocca ferro prima di votare. Il signor Ferro ha chiesto che smetta.",
+  "14": "Fascicolo Marchetti. Litigano su tutto dal giorno delle nozze. Lui aveva detto sì. Lei anche, per non dargli ragione.",
+  "15": "Fascicolo Mezzasalma. Nessuno gli ha mai chiesto un parere. Ne ha pronti undici.",
+  "16": "Fascicolo Grandi. Ha messo le cose importanti in uno scatolone con scritto «varie». Ha duecento scatoloni con scritto «varie».",
+  "17": "Fascicolo Pellegrinelli. Non esce dal 2011. Racconta di viaggi bellissimi. Le cartoline le spedisce dal quinto piano.",
+  "18": "Fascicolo studenti. L'affitto lo paga uno. Gli altri non sanno chi.",
+  "19": "Fascicolo Bonfanti. Nel 1998 gli è mancata una lira da un conto. La cerca ancora. Una somma giusta lo commuove.",
+  "20": "Fascicolo Altieri. Abitano all'ultimo piano e sospettano che sotto ci si diverta. Basta dirgli di no."
+ },
+ "convinto": {
+  "1": "Dici ad Attilio che per prenotare la fermata si alza la mano. La tiene alzata fino al voto. Risulta favorevole.",
+  "2": "Dici all'ingegner Passalacqua che ha ragione sulla pressione dell'acqua. Lo aspettava da trent'anni. Adesso non sa più di cosa parlare. Vota sì.",
+  "3": "Leggi l'elenco della signorina Dallapè. Lei ti cancella. Adesso l'elenco è cambiato, e tu non l'hai letto. Ti riscrive.",
+  "4": "Chiedi al signor Ferro di votare contro. Ci pensa. Vota a favore, per principio.",
+  "5": "Giri le scarpe dei Brambati di centottanta gradi. Nessuno obietta.",
+  "7": "Restituisci due piatti alla signora Tagliavini. Uno non è suo. Se lo tiene e vota sì.",
+  "9": "Chiedi alla vedova Corradini cos'ha sentito. Comincia dal 1996. Quando arriva al 1998, hanno già votato sì tutti e due i testimoni. Vota sì anche lei.",
+  "10": "Prometti al signor Balestra una ricevuta per il voto. La vuole intestata alla moglie.",
+  "11": "Offri due briciole al professor Zuccon. Le accetta con dignità. Vota sì.",
+  "12": "Guardi Bruno. Bruno guarda te. È fatta.",
+  "13": "Garantisci al signor Olivieri che il punto non è il tredicesimo. È il tredicesimo.",
+  "14": "Fai sapere alla signora Marchetti che il marito è contrario. Il marito non era stato avvisato.",
+  "15": "Chiedi un parere al dottor Mezzasalma. Ne dà undici. Il quarto è favorevole.",
+  "16": "Trovi lo scatolone giusto del signor Grandi. È quello su cui era seduto.",
+  "17": "Chiedi alla signora Pellegrinelli com'è andata la passeggiata. Dice che ha pagato tutto in lire. Vota sì.",
+  "18": "Prometti agli studenti che si finisce prima di cena. Votano sì in nove. In casa risultano in quattro.",
+  "19": "Mostri al ragionier Bonfanti una somma giusta. La guarda a lungo, come si guarda un tramonto.",
+  "20": "Assicuri agli Altieri che sotto si sta malissimo. È la prima cosa che gli fa piacere."
+ },
+ "mestieri": {
+  "soffriggitore": {
+   "nome": "soffriggitori",
+   "desc": "Chi non ha un incarico soffrigge."
+  },
+  "origliatore": {
+   "nome": "origliatori",
+   "desc": "Producono pettegolezzi.",
+   "primo": "La vedova Corradini viene assegnata all'ascolto. Risulta già in servizio dal 1996."
+  },
+  "verbalizzante": {
+   "nome": "verbalizzanti",
+   "desc": "Trasformano lamentele in verbali.",
+   "primo": "Il primo verbale è pronto. Alla voce «presenti» c'è scritto «purtroppo»."
+  },
+  "sollecitatore": {
+   "nome": "sollecitatori",
+   "desc": "Riscuotono le quote.",
+   "primo": "Il sollecitatore bussa due volte. La prima è per cortesia, la seconda è agli atti."
+  },
+  "moccolaio": {
+   "nome": "moccolai",
+   "desc": "Ricavano moccoli, cioè candele corte, dal grasso del soffritto.",
+   "primo": "Dal grasso del soffritto si ricavano candele. Al buio delle cantine viene fame."
+  },
+  "cantiniere": {
+   "nome": "cantinieri",
+   "desc": "Portano su cianfrusaglie, consumando moccoli.",
+   "primo": "Il primo cantiniere porta su una sedia, un vaso e un altro cantiniere. Era là sotto dal 1998."
+  }
+ },
+ "risorse": {
+  "soffritto": "soffritto",
+  "lamentele": "lamentele",
+  "pettegolezzi": "pettegolezzi",
+  "verbali": "verbali",
+  "quote": "quote",
+  "moccoli": "moccoli",
+  "cianfrusaglie": "cianfrusaglie"
+ },
+ "risorseUna": {
+  "soffritto": "soffritto",
+  "lamentele": "lamentela",
+  "pettegolezzi": "pettegolezzo",
+  "verbali": "verbale",
+  "quote": "quota",
+  "moccoli": "moccolo",
+  "cianfrusaglie": "cianfrusaglia"
+ },
+ "strutture": {
+  "interno": {
+   "nome": "convinci un interno ad aprire",
+   "desc": "Un condomino in più. Mangia, si lamenta, lavora."
+  },
+  "fornello": {
+   "nome": "fornello",
+   "desc": "Soffritto +10%.",
+   "testi": {
+    "1": "Un fornello sul pianerottolo, dove è vietato sostare. Il fornello non sosta: cuoce.",
+    "3": "Tre fornelli. La signora Tagliavini assegna i turni e poi li fa tutti lei.",
+    "6": "Sei fornelli. Dalla strada il palazzo sembra pensare.",
+    "10": "Dieci fornelli. Un passante chiede il menù. Gli viene consegnato il regolamento.",
+    "15": "Quindici fornelli. Il soffritto è ormai il muro portante."
+   }
+  },
+  "dispensa": {
+   "nome": "dispensa",
+   "desc": "Più spazio per il soffritto.",
+   "testi": {
+    "1": "Installata una dispensa con il lucchetto. La chiave è al sicuro, dentro la dispensa.",
+    "4": "La quarta dispensa contiene la terza.",
+    "8": "Otto dispense. In una abita uno studente."
+   }
+  },
+  "zerbino": {
+   "nome": "zerbino",
+   "desc": "Più spazio per pettegolezzi e lamentele.",
+   "testi": {
+    "1": "Uno zerbino con scritto «Benvenuti». Viene chiesto di precisare chi.",
+    "3": "Sotto il terzo zerbino c'è una chiave. Sotto la chiave c'è un altro zerbino.",
+    "5": "Sul quinto zerbino c'è scritto «Pulirsi i piedi prima di usare lo zerbino»."
+   }
+  },
+  "bacheca": {
+   "nome": "bacheca",
+   "desc": "Più spazio per i verbali.",
+   "testi": {
+    "1": "Installata una bacheca. Il primo avviso chiede chi ha installato la bacheca.",
+    "3": "Sulla bacheca compare «Chi ha preso il geranio lo riporti». Sotto, un'altra mano: «No».",
+    "5": "Gli avvisi coprono la bacheca. Serve un avviso che lo dica."
+   }
+  },
+  "cassetta": {
+   "nome": "cassetta delle quote",
+   "desc": "Più spazio per le quote.",
+   "testi": {
+    "1": "Una cassetta con scritto «Quote». Qualcuno ha aggiunto a penna: «degli altri».",
+    "4": "La quarta cassetta ha una fessura finta. È quella che si riempie prima.",
+    "7": "Le cassette sono sette. Ne basterebbe una, ma bisognerebbe votare quale."
+   }
+  },
+  "portaombrelli": {
+   "nome": "portaombrelli",
+   "desc": "Più spazio per cianfrusaglie e moccoli.",
+   "testi": {
+    "1": "Un portaombrelli nell'androne. Ci sono già dentro due ombrelli, bagnati. Non piove da giovedì.",
+    "3": "Il terzo portaombrelli è stato trovato in cantina. Era in un portaombrelli."
+   }
+  },
+  "ascensore": {
+   "nome": "ascensore (fuori servizio)",
+   "desc": "Pettegolezzi +12%: ci si incontra per le scale.",
+   "testi": {
+    "1": "Prima riparazione dell'ascensore. Il tecnico ha premuto tutti i pulsanti. Si è accesa la luce delle scale.",
+    "2": "Seconda riparazione dell'ascensore. Ora le porte si aprono. Dietro c'è un altro cartello «fuori servizio».",
+    "3": "Terza riparazione. Alle 11:20 l'ascensore è passato. Chi era sul pianerottolo non se la sente di parlarne.",
+    "4": "Quarta riparazione. Premendo il 3 si sente una voce che dice «quattro», con dolcezza.",
+    "5": "Quinta riparazione. L'ascensore funziona. Dentro c'era ancora uno del 2009. Chiede a che piano siamo."
+   }
+  },
+  "sopralzo": {
+   "nome": "sopralzo",
+   "desc": "Un piano in più: 3 condomini, 51 millesimi."
+  }
+ },
+ "sopralzi": {
+  "1": "Sesto piano. Il palazzo vale 1051 millesimi. Ne avanzano 51. Per ora stanno nelle scale.",
+  "2": "Settimo piano, 1102 millesimi. Un condomino del settimo vota sì e no. Interrogato, conferma entrambi.",
+  "3": "Ottavo piano, 1153 millesimi. Le quote superano le spese. Si apre un'indagine interna su dove sia l'errore.",
+  "4": "Nono piano, 1204 millesimi. Un quinto di mille è duecento. Siamo a duecentoquattro.\nL'articolo 69 è chiaro: la tabella va rifatta. Per rifarla bisogna misurare il palazzo. Per misurarlo bisogna che stia fermo."
+ },
+ "delibere": {
+  "quote": {
+   "nome": "Istituzione delle quote",
+   "desc": "Si potranno riscuotere le quote.",
+   "testo": "Istituite le quote condominiali. Esistevano già. Ora si pagano."
+  },
+  "cantine": {
+   "nome": "Riapertura della cantina",
+   "desc": "Apre le cantine e il mestiere del moccolaio.",
+   "testo": "Riaperta la cantina. La chiave era nella toppa, dall'interno."
+  },
+  "riscaldamento": {
+   "nome": "Accensione del riscaldamento",
+   "perche": "In cantina hai scoperto che il tubo del riscaldamento è gelato. L'ingegner Passalacqua propone di soffiarci dentro, a turno.",
+   "desc": "Tutta la produzione +20%.",
+   "testo": "Riscaldamento acceso. Al primo piano si gela, al quinto si sta in costume. In media si sta benissimo."
+  },
+  "ascensore": {
+   "nome": "Riparazione dell'ascensore",
+   "desc": "Sblocca l'ascensore, che resterà fuori servizio.",
+   "testo": "L'ascensore è stato riparato. Per non rovinarlo, resta fuori servizio."
+  },
+  "silenzio": {
+   "nome": "Orari di silenzio",
+   "perche": "In cantina hai trovato una batteria. Ora si sa che cos'era quel rumore. Resta da stabilire di chi è.",
+   "desc": "Verbali +50%.",
+   "testo": "Silenzio dalle 14 alle 16. Alle 14:01 si sente benissimo chi non lo rispetta."
+  },
+  "portineria": {
+   "nome": "Riapertura della portineria",
+   "desc": "In tua assenza il palazzo va avanti fino a 12 ore.",
+   "testo": "Riaperta la portineria, chiusa dal 1991. Gina dice che nessuno gliel'aveva detto."
+  },
+  "civico14": {
+   "nome": "Questione del civico 14",
+   "perche": "La finestra che hai trovato in cantina dà sul cortile del 14. I condomini si sono messi in fila per guardare.",
+   "desc": "Apre i rapporti con il palazzo di fronte.",
+   "testo": "All'ordine del giorno: il 14. L'assemblea ha votato l'esistenza del problema.\nSulla targa dell'amministratore del 14 c'è scritto «geom. E. Cavagna». Sarà un altro."
+  },
+  "cantinieri": {
+   "nome": "Squadra cantine",
+   "desc": "Sblocca i cantinieri: le cianfrusaglie salgono da sole.",
+   "testo": "Si cercano volontari per la cantina. Prima o poi scopriranno che non si parla di vino."
+  },
+  "sopraelevazione": {
+   "nome": "Sopraelevazione",
+   "perche": "Il 14 ha alzato un piano. Adesso ci guarda dall'alto.",
+   "desc": "Si potrà alzare un piano ogni volta che lo fa il 14.",
+   "testo": "Sopraelevazione approvata per legittima difesa."
+  },
+  "spioncini": {
+   "nome": "Riforma degli spioncini",
+   "perche": "Con il nuovo piano sono arrivati tre condomini che nessuno ha ancora spiato.",
+   "desc": "Pettegolezzi +50%.",
+   "contro": "Pettegolezzi -20%.",
+   "testo": "Gli spioncini ora funzionano nei due sensi. Era l'unico modo di metterli d'accordo."
+  },
+  "fondo": {
+   "nome": "Fondo speciale",
+   "perche": "Con il secondo sopralzo le quote avanzano. Bisogna trovare un posto dove non spenderle.",
+   "desc": "Quote +50%.",
+   "contro": "Quote -20%.",
+   "testo": "Istituito un fondo speciale. Non si sa per cosa. Per questo è speciale."
+  },
+  "demolizione": {
+   "nome": "Demolizione e ricostruzione",
+   "perche": "I millesimi dovrebbero essere mille. Sono 1204. Il palazzo è più grande di sé stesso, e si comincia a vedere.",
+   "desc": "La tabella va rifatta. Con lei, il palazzo.",
+   "testo": "La demolizione è approvata con 602 millesimi e respinta con 602. Si procede a entrambe."
+  }
+ },
+ "prima": {
+  "1": "Prima convocazione, ore 4:00, locale caldaia. Deserta.",
+  "2": "Prima convocazione. Deserta.",
+  "3": "Prima convocazione. Deserta. La sedia è tiepida.",
+  "4": "Prima convocazione. Deserta. È stato spolverato.",
+  "5": "Prima convocazione. Deserta. Qualcuno ha fatto il caffè.",
+  "6": "Prima convocazione. Deserta. L'ordine del giorno è stato letto: ha l'angolo piegato al punto uno.",
+  "7": "Prima convocazione. Deserta. Le tazzine sono due. Una è pulita.",
+  "8": "Prima convocazione. Deserta. Vicino alla sedia ce n'è un'altra, girata verso la porta.",
+  "9": "Prima convocazione. Deserta. Sul tavolo c'è un foglio: «Attesi i quindici minuti di rito. Attesi altri quindici».",
+  "10": "Prima convocazione. Deserta. Il foglio c'è ancora. Ora dice anche «Bella serata».",
+  "11": "Prima convocazione. Deserta. Mancano i biscotti. Non erano previsti biscotti.",
+  "12": "Prima convocazione. Deserta. Bruno, alle 4:10, abbaiava alla porta del locale caldaia. Scodinzolando.",
+  "13": "Prima convocazione. Deserta, ma da poco.",
+  "14": "Prima convocazione. Deserta.",
+  "demolizione": "Prima convocazione, ore 4:00, locale caldaia. Deserta. La sedia è stata lasciata accostata, come fa chi pensa di non tornare."
+ },
+ "assemblea": {
+  "apre": "Si apre la prima assemblea. Viene eletto presidente Bruno, il cane. È l'unico in regola con le spese.",
+  "apre2": "Si apre l'assemblea. Si fa l'appello. Rispondono anche due che non abitano qui.",
+  "convinto": "{Nome} {dice|dicono} di sì. Nessuno glielo aveva mai chiesto con quel tono.",
+  "nonConvinto": "{Nome} {ammette|ammettono} che non hai tutti i torti. {Chiede|Chiedono} di non metterlo a verbale. Non è ancora un sì.",
+  "corrotto": {
+   "1": "{Nome} {cambia|cambiano} parere. La busta cambia tasca.",
+   "2": "{Nome} {riconosce|riconoscono} le nostre ragioni. Le {conta|contano}.",
+   "3": "{Nome} {vota|votano} a favore. {Chiede|Chiedono} se la cosa può diventare mensile.",
+   "4": "{Nome} non {è|sono} in vendita, {precisa|precisano}. {Era|Erano} in affitto.",
+   "5": "{Nome} {restituisce|restituiscono} la busta. È vuota."
+  },
+  "ripensa": "{Nome} non {è|sono} più a favore.",
+  "testimone": "{Nome} {ha|hanno} visto tutto. {Promette|Promettono} di non dirlo a nessuno, ad alta voce.",
+  "disturbo": {
+   "1": "{Nome}: «E il portone?» Il portone non c'entra. Se ne parla per venti minuti.",
+   "2": "{Nome}: «{Io però lo avevo|Noi però lo avevamo} detto nell'83».",
+   "3": "{Nome}: «Scusate, di cosa stiamo parlando?» Nessuno sa rispondere.",
+   "4": "{Nome} {chiede|chiedono} la parola. La {ottiene|ottengono}. Non {sa|sanno} cosa farne.",
+   "5": "{Nome}: «Non {sono contrario|sono contraria|siamo contrari|siamo contrarie}. È il contrario».",
+   "6": "{Nome}: «Per {me|noi} va bene, basta che non si faccia».",
+   "7": "{Nome}: «{Mio|Nostro} cognato l'ha fatto e si è trovato male». Nessuno sa cosa abbia fatto il cognato.",
+   "8": "{Nome}: «Una cosa sola». Sono quattro.",
+   "scarpe": "Le scarpe dei Brambati si sono voltate di qualche grado.",
+   "bruno": "Bruno ha visto qualcosa in cortile. La questione gli sembra ora meno centrale."
+  },
+  "esce": {
+   "1": "{Nome} {esce|escono}. Motivo: il latte.",
+   "2": "{Nome} {esce|escono}. Motivo: nessuno, detto con franchezza.",
+   "3": "{Nome} {esce|escono}. Motivo: comincia una cosa in tv.",
+   "4": "{Nome} {esce|escono}. Motivo: {era|erano} qui per un'altra riunione.",
+   "5": "{Nome} {esce|escono}. Motivo: {aveva|avevano} capito «cena».",
+   "6": "{Nome} {esce|escono}. Motivo: {ha|hanno} lasciato l'acqua sul fuoco nel 2019."
+  },
+  "lettura": {
+   "1": "Leggi ad alta voce il verbale del 1983.",
+   "2": "Leggi il verbale del 1983, allegato A: il precedente verbale del 1983.",
+   "3": "Leggi le firme del verbale del 1983.",
+   "4": "Rileggi il punto 2, dietro richiesta di nessuno.",
+   "5": "Leggi il numero di serie della caldaia. È lungo. Troppo.",
+   "6": "Continui a leggere. Le parole hanno smesso di avere un suono."
+  },
+  "tardi": "È tardi. Le sedie, che erano a noleggio, cominciano ad andarsene.",
+  "esiti": {
+   "approvata": "Approvata. Il presidente Bruno chiude la seduta ed esce a fare pipì contro il portone.",
+   "doppia": "Approvata e respinta. L'assemblea si dichiara soddisfatta e indignata, in parti uguali.",
+   "respinta": "Respinta. Si festeggia. Non sei invitato.",
+   "deserta": "Manca il numero legale. Chi è rimasto era venuto per il riscaldamento.",
+   "vizio": "Respinta, con un vizio di forma: il verbale è scritto in corsivo. Quindi approvata."
+  }
+ },
+ "eventi": {
+  "primaLamentela": "Prima lamentela, dall'interno 5. Riguarda il fatto che ci si possa lamentare.",
+  "senzaSoffritto": "Il soffritto è finito. I condomini lavorano a metà. L'altra metà del tempo la passano a guardare la padella.",
+  "lamentelePiene": "Le lamentele hanno riempito il quaderno. La signorina Dallapè prosegue sul muro.",
+  "deserta": "Senza numero legale non si decide niente. L'assemblea ha deciso così.",
+  "doppia": "La delibera «{delibera}» è approvata e respinta. Si applicano tutti e due gli effetti.",
+  "buio": "L'ultimo moccolo si spegne. Dal fondo della cantina qualcuno dice «finalmente».",
+  "respinta": {
+   "1": "Respinta. L'interno 6, disabitato dal 1988, ha votato contro.",
+   "2": "Respinta. L'interno 6 ha votato contro. Bussate a chiedere spiegazioni. «Non c'è nessuno» risponde una voce.",
+   "3": "Respinta. Bisognerà riconvocare. Dietro la porta dell'interno 6 qualcuno carica una sveglia.",
+   "4": "Respinta. L'interno 6 vota contro anche al punto «saluti».",
+   "5": "Respinta. Qualcuno propone di chiedere all'interno 6 perché. La proposta è respinta."
+  }
+ },
+ "cantina": {
+  "ingresso": "La cantina ha undici piani, più del palazzo. Nel progetto c'è scritto «ripostiglio».",
+  "corrente": {
+   "1": "Una corrente d'aria. Se ne va un moccolo, senza salutare.",
+   "2": "Un moccolo si spegne. Qualcuno, al buio, dice «scusa».",
+   "3": "Un topo ti ruba un moccolo. Ora ci vede meglio di te.",
+   "4": "La fiamma si piega. Tu no, per orgoglio."
+  },
+  "mucchio": "Cianfrusaglie.",
+  "salvo": "Risali con le cianfrusaglie. Metà erano tue.",
+  "buio": "È buio. Risali a tentoni, senza le cianfrusaglie e con la giacca di un altro.",
+  "indizio": "Si sente qualcosa {dove}.",
+  "finiti": "In cantina non c'è più niente da scoprire. Restano le cianfrusaglie e qualche cantiniere."
+ },
+ "repertiBrevi": {
+  "1": "una bicicletta",
+  "2": "un ombrello aperto",
+  "3": "una batteria",
+  "4": "51 verbali",
+  "5": "una finestra",
+  "6": "un interruttore",
+  "7": "un presepe",
+  "8": "una porta",
+  "9": "una portineria",
+  "10": "una cassetta delle lettere",
+  "11": "un tratto di binario",
+  "12": "un pianerottolo"
+ },
+ "reperti": {
+  "1": "Una bicicletta legata con tre catene al tubo del riscaldamento. La bicicletta c'è ancora. Il riscaldamento no.",
+  "2": "Un ombrello aperto al chiuso. Il signor Olivieri non deve saperlo.",
+  "3": "Una batteria completa, già montata. Sul rullante c'è un biglietto: «Si suona solo dalle 14 alle 16».",
+  "4": "51 verbali di assemblea, uno per anno. Presenti: uno. Decisioni prese all'unanimità: tutte.",
+  "5": "Una finestra sul cortile del civico 14. Dall'altra parte uno ti guarda. Ha in mano un moccolo anche lui.",
+  "6": "Un interruttore. Lo premi. Molto più su, qualcuno dice «grazie».",
+  "7": "Un presepe del 1979. Manca il bambino. C'è un biglietto: «Torno subito».",
+  "8": "Una porta con scritto «Locale caldaia». Da dentro una voce legge un ordine del giorno, piano, facendo le pause per gli interventi.",
+  "9": "La portineria. Un'altra. Gina alza gli occhi e chiede cosa ci fai qui.",
+  "10": "Una vecchia cassetta delle lettere. Dentro c'è una bolletta del 1974. È intestata a te.",
+  "11": "Un tratto di binario, lungo quattro metri. È lucido. Decidi di non dirlo ad Attilio.",
+  "12": "In fondo c'è un pianerottolo identico al tuo. Anche qui la lampadina è fulminata. Stavolta fai finta di niente."
+ },
+ "quattordici": {
+  "ponteggio": {
+   "1": "Al 14 montano un ponteggio. Il signor Ferro lo guarda come si guarda il mare.",
+   "2": "Secondo ponteggio al 14. È più bello del primo. Questo, da noi, viene notato.",
+   "3": "Terzo ponteggio al 14. Gli operai ci salutano per nome.",
+   "4": "Quarto ponteggio al 14. Un operaio ci ha preso la residenza."
+  },
+  "piano": {
+   "1": "Il 14 ha un piano in più. Da oggi alle 16 siamo in ombra. Prima succedeva alle 17.",
+   "2": "Il 14 ha due piani in più. Da lassù ci vedono dentro. Hanno chiesto di spostare il divano.",
+   "3": "Il 14 ha tre piani in più. Il professor Zuccon non ci arriva, neanche col costume.",
+   "4": "Il 14 ha quattro piani in più. All'ultimo nevica."
+  },
+  "dispetti": {
+   "1": "Suoni a tutti i campanelli del 14 e scappi. Scendono in trenta. Fanno amicizia. Il dispetto non è riuscito del tutto.",
+   "2": "Restituisci al 14 un piatto che non è loro. Passano la sera a contare i piatti.",
+   "3": "Saluti con calore il secondo piano del 14. Solo il secondo. Entro cena il terzo ha scritto al primo.",
+   "4": "Innaffi il marciapiede del 14 mentre piove. Escono a chiudere l'acqua.",
+   "5": "Affiggi al 14 un avviso: «Si prega di smettere». Smettono in sei.",
+   "6": "Dici al 14 che la loro facciata pende. Non pende. Da stasera camminano tutti un po' storti.",
+   "7": "Affitti un posto auto al 14 e ci parcheggi una sedia. Dopo due giorni la sedia ha una multa.",
+   "8": "Spedisci al 14 i nostri verbali. Li rimandano corretti. Avevano ragione loro."
+  },
+  "trattati": {
+   "1": "Trattato di pace con il 14. Per festeggiare loro alzano un piano. Noi alziamo gli occhi.",
+   "2": "Secondo trattato. Scambio di ostaggi: ci mandano uno zio. È simpatico. Preoccupa.",
+   "3": "Terzo trattato. Le parti riconoscono la strada come larga uguale da tutti e due i lati.",
+   "4": "Quarto trattato. Si firma sul marciapiede, con la stessa penna. Nessuno dei due la restituisce."
+  },
+  "spie": {
+   "1": "Dalla finestra del 14 si vede una riunione. Parlano di noi. Uno imita qualcuno. Lo imita bene.",
+   "2": "Al 14 hanno una bacheca. Il primo avviso chiede chi ha installato la bacheca. Qualcuno ha copiato.",
+   "3": "Al 14 c'è un signore contrario a tutto. Il signor Ferro chiede una fotografia.",
+   "4": "Il secondo piano del 14 è identico al nostro. C'è anche il geranio. Il loro è vivo.",
+   "5": "Alle 3:50 una finestra del 14 si accende. Un uomo si mette la cravatta, prende una sedia ed esce.",
+   "6": "Al 14 qualcuno ci guarda col binocolo. Vi salutate. Tutti e due annotate l'ora."
+  },
+  "aiuti": {
+   "1": "Di notte porti due sacchi di cemento al cantiere del 14. Incontri il signor Ferro che ne porta uno.",
+   "2": "Altri sacchi per il cantiere del 14. Stanotte siete in sette. Tutti dite che stavate portando fuori il cane. Il cane è uno.",
+   "3": "Il 14 cerca chi porta il cemento di notte, per ringraziarlo. Da noi nessuno sa niente. Siamo tutti bianchi di polvere.",
+   "4": "Metà del nostro palazzo lavora di notte al loro. Di giorno ne parla malissimo."
+  },
+  "baratti": {
+   "1": "Cedi un telecomando senza tv. Ricevi una tv senza telecomando. Entrambe le parti si ritengono in vantaggio.",
+   "2": "Cedi la tv. Ricevi un acquario. L'acquario prende tre canali.",
+   "3": "Cedi l'acquario. Ricevi mezza scala. Il 14 tiene la metà che sale.",
+   "4": "Cedi la mezza scala. Ricevi un quadro che raffigura il nostro androne. Nel quadro è più pulito.",
+   "5": "Cedi il quadro. Ricevi una tromba. È vietato suonarla dalle 14 alle 16, e nelle altre ore è sconsigliato.",
+   "6": "Cedi la tromba. Ricevi un cane. È Bruno.",
+   "7": "Cedi Bruno. Torna a casa da solo, con in bocca un telecomando senza tv. È quello di prima.\nL'ufficio ti dà un credito edilizio, per la pazienza."
+  }
+ },
+ "fuori": {
+  "1": "Tra il terzo e il quarto piano c'è un gradino in più. È accatastato.",
+  "2": "Uno dei millesimi in eccesso è stato visto in cortile. Era piccolo. Nessuno sa a chi portarlo.",
+  "3": "Un condomino del sesto ha suonato al proprio campanello. Si è aperto. Si sono scusati entrambi.",
+  "4": "Trovata una lettera d'amore nell'androne. Non è indirizzata. In quattro la rivendicano, uno chiede che venga corretta.",
+  "5": "Il geranio del pianerottolo è fiorito. A verbale resta morto.",
+  "6": "Attilio si alza, prende il cappello e chiede permesso. Non era la sua fermata. Si risiede.",
+  "7": "Fuori dalla porta dei Brambati c'è un paio di scarpe nuove. Le altre si sono strette per farle posto.",
+  "8": "Qualcuno ha pulito le scale. È stata aperta un'inchiesta.",
+  "9": "Il professor Zuccon ha ricevuto una fotografia. È lui, vestito da piccione. È stata scattata dall'alto.",
+  "10": "È arrivato un pacco per l'interno 6. Il mittente è l'interno 6.",
+  "11": "Il dottor Mezzasalma ha visitato il geranio del pianerottolo. Gli ha prescritto riposo.",
+  "12": "Il signor Grandi ha trovato lo scatolone con scritto «cucina». Dentro c'è una cucina. Non è la sua.",
+  "13": "Bruno ha portato in portineria un bastone. Gina l'ha protocollato.",
+  "14": "Un volantino di una pizzeria viene approvato per errore. Da oggi il martedì è margherita.",
+  "15": "Il signor Ferro ha compiuto gli anni. Si è opposto.",
+  "16": "Gina dice che stanotte è passato il geometra. Come sempre, aggiunge. Poi parla d'altro.",
+  "17": "Gli studenti danno una festa. La sente tutto il palazzo. Loro dicono di essere fuori.",
+  "18": "L'ingegner Passalacqua ha misurato l'acqua. È tanta. Non aggiunge altro.",
+  "19": "È mancata la corrente per dieci minuti. Il palazzo ha funzionato meglio.",
+  "20": "Un piccione è entrato dalla finestra delle scale. Ha fatto due piani a piedi. Aveva le chiavi dell'interno 11.",
+  "21": "È stato trovato un citofono che risponde. Dice che scende subito.",
+  "22": "Due condomini sono rimasti chiusi in ascensore per tre ore. Hanno chiesto di poterci tornare.",
+  "23": "La signora Pellegrinelli saluta tutti e parte per le vacanze. La sera ha la luce accesa.",
+  "24": "Il cartello del pianerottolo è stato corretto. Ora dice: «Chi ha finito di leggere può andare»."
+ },
+ "abusi": {
+  "soppalco": {
+   "nome": "Soppalco",
+   "desc": "Tutti i depositi +25%.",
+   "testo": "Soppalco realizzato. Ci si sta in piedi, purché non insieme."
+  },
+  "vizio": {
+   "nome": "Vizio di forma",
+   "desc": "La prima bocciatura di ogni ciclo non vale.",
+   "testo": "Acquisito un vizio di forma. Verrà scoperto quando serve."
+  },
+  "veranda": {
+   "nome": "Veranda",
+   "desc": "In tua assenza si va avanti fino a 16 ore.",
+   "testo": "Chiusa la veranda. Dentro è sempre domenica."
+  },
+  "silenzioAssenso": {
+   "nome": "Silenzio-assenso",
+   "desc": "Le quote si considerano già deliberate.",
+   "testo": "Nessuno ha detto niente. Quindi sì."
+  }
+ },
+ "collaudo": {
+  "righe": [
+   "Il palazzo viene demolito alle 9:00.",
+   "I condomini aspettano in cortile, ognuno sulla propria sedia, disposti per piano. L'interno 6 non è sceso.",
+   "Alle 9:40 il palazzo c'è di nuovo. È identico, salvo una finestra che sorride un po'.",
+   "Alcuni chiedono se si può restare in cortile. Si stava bene, senza muri. Si sentiva tutto uguale.",
+   "Si procede al collaudo."
+  ],
+  "fondamenta": "Fondamenta: {n}, collaudate. Tutta la produzione +{p}%.",
+  "crediti": "Crediti edilizi: {n}, riconosciuti. Si spendono in abusi.",
+  "rancori": "Rancori: {n}. Hanno retto meglio del cemento.",
+  "nessunRancore": "Rancori: nessuno. Il collaudatore chiede di controllare meglio.",
+  "firma": "firma il collaudo"
+ },
+ "fine": {
+  "titolo": "Fine del primo ciclo",
+  "testo": "Tra la scala A e la scala B è comparsa una scala Ж. È chiusa. Sulla porta c'è un cartello: «In attesa di permesso».\nIl resto della storia è rinviato a data da destinarsi, in seconda convocazione. Intanto il palazzo è tuo, e ricorda tutto.",
+  "continua": "continua"
+ },
+ "assenza": {
+  "titolo": "Verbale dell'assenza",
+  "apre": "L'anno {anno}, il giorno {giorno}, in via del Prugno 12, i condomini si sono riuniti senza volerlo, in assenza dell'amministratore, assente giustificato da sé stesso.",
+  "durata": "Durata dell'assenza: {durata}.",
+  "oltre": "Dopo {ore} ore i condomini hanno capito che non c'eri e hanno smesso di lavorare.",
+  "raccolti": "Raccolti",
+  "consumati": "Consumati",
+  "persi": "Persi per mancanza di spazio",
+  "nulla": "Raccolto nulla. Il fatto è stato celebrato.",
+  "chiude": "Null'altro essendovi da deliberare, si dichiarano chiusi i lavori alle ore {ora}. Letto, confermato e sottoscritto da chi era sveglio.",
+  "firma": "prendi atto",
+  "quattro": [
+   "Alle 4:00 qualcuno è sceso in cantina con una sedia. Alle 4:40 è risalito.",
+   "Alle 4:00 qualcuno, in cantina, ha chiesto silenzio. C'era già.",
+   "Alle 4:00 qualcuno ha detto «la seduta è aperta». Alle 4:30 ha detto «ho capito».",
+   "Alle 4:00 qualcuno è sceso con due sedie.",
+   "Alle 4:00 qualcuno è sceso. Questa volta fischiettava."
+  ],
+  "fatti": [
+   "l'interno 2 ha segnalato un rumore. Poco dopo ha segnalato che era cessato.",
+   "Bruno è uscito a fare pipì ed è rientrato. È l'unica cosa che oggi il palazzo ha portato a termine.",
+   "la signora Tagliavini ha contato i piatti. Ne mancava uno. Lo aveva in mano.",
+   "il signor Ferro ha protestato contro la notte.",
+   "è suonato un telefono in un appartamento vuoto. Ha smesso quando hanno risposto.",
+   "la signorina Dallapè si è lamentata del silenzio, a voce alta. Il problema è risolto.",
+   "gli studenti hanno riordinato. Si teme il peggio.",
+   "Attilio ha ceduto il posto a una signora. Era il divano della signora.",
+   "una lampadina ha tremato. Tutti hanno guardato la porta dell'interno 8.",
+   "il ragionier Bonfanti ha contato le stelle dalla finestra delle scale. Ha riportato una differenza di tre.",
+   "due condomini si sono salutati. La cosa non ha avuto seguito.",
+   "il dottor Mezzasalma ha detto «come pensavo». Era solo.",
+   "Gina ha consegnato la posta di ieri. Era quella di domani.",
+   "la vedova Corradini ha chiesto ai vicini di litigare più vicino al muro.",
+   "i coniugi Marchetti hanno fatto pace e ne discutono ancora.",
+   "il professor Zuccon ha sparso delle briciole in cortile. Poi è sceso a mangiarle.",
+   "un foglio è caduto dalla bacheca. Si è rimesso a posto da solo.",
+   "il signor Grandi ha chiuso uno scatolone. Era quello con dentro il nastro.",
+   "l'ascensore è salito al terzo piano. Nessuno lo aveva chiamato. Nessuno lo ha ringraziato.",
+   "le scarpe dei Brambati sono uscite. Sono rientrate in numero dispari."
+  ]
+ },
+ "ui": {
+  "titolo": "Interno 6",
+  "sottotitolo": "Un gioco condominiale",
+  "schede": {
+   "scala": "Scala A",
+   "interni": "Interni",
+   "assemblea": "Assemblea",
+   "cantine": "Cantine",
+   "civico14": "Civico 14",
+   "abusi": "Abusi"
+  },
+  "registro": "Registro",
+  "interno": "Interno {n}",
+  "interniQuanti": "{n:Ti ha aperto|Ti hanno aperto} {n} {n:interno|interni}.",
+  "interniSopra": "Nei piani nuovi {n:abita|abitano} {n} {n:condomino|condomini}.",
+  "sconosciuto": "inquilino sconosciuto",
+  "tu": "tu",
+  "tuoRuolo": "Convochi, sposti le sedie e non puoi votare. Presiede Bruno.",
+  "tuoConto": "Assemblee convocate: {n}. Delibere approvate: {ok}.",
+  "senzaInterno": "Senza interno",
+  "deboleIgnoto": "Punto debole: ancora da scoprire.",
+  "millesimiSuoi": "{m} millesimi.",
+  "votoSuo": {
+   "si": "Ultimo voto, «{delibera}»: a favore.",
+   "no": "Ultimo voto, «{delibera}»: contro.",
+   "boh": "Ultimo voto, «{delibera}»: {indeciso|indecisa|indecisi|indecise}.",
+   "via": "Ultima assemblea, «{delibera}»: {è uscito|è uscita|sono usciti|sono uscite} prima del voto."
+  },
+  "busteSue": "Buste accettate: {b}.",
+  "risorse": "Risorse",
+  "condomini": "condomini",
+  "millesimi": "millesimi",
+  "alMinuto": "/min",
+  "incarichiNota": "Con o senza incarico, ogni condomino mangia soffritto e produce lamentele.",
+  "toccaRisorsa": "Tocca una risorsa per sapere da dove arriva e a cosa serve.",
+  "dettaglio": {
+   "arriva": "Da dove arriva",
+   "consuma": "Chi ne consuma",
+   "serve": "A cosa serve",
+   "adesso": "{ora} su {tetto}, {ritmo} al minuto.",
+   "piena": "Non c'è più posto. Quello che arriva in più va perso.",
+   "spazio": "Più spazio con: {cosa}.",
+   "bonus": "I miglioramenti sono già contati: {p}%.",
+   "nessuno": "Per ora da nessuno.",
+   "assegna": "Incarico da assegnare: {chi}.",
+   "niente": "Per ora a niente. Qualcuno l'ha già fatto notare.",
+   "resa": "al {p}% per mancanza di {manca}",
+   "fame": "a metà, perché il soffritto è finito",
+   "chi": {
+    "soffriggitore": "{n} {n:soffriggitore|soffriggitori}",
+    "origliatore": "{n} {n:origliatore|origliatori}",
+    "verbalizzante": "{n} {n:verbalizzante|verbalizzanti}",
+    "sollecitatore": "{n} {n:sollecitatore|sollecitatori}",
+    "moccolaio": "{n} {n:moccolaio|moccolai}",
+    "cantiniere": "{n} {n:cantiniere|cantinieri}",
+    "mangia": "{n} {n:condomino che mangia|condomini che mangiano}",
+    "lamenta": "{n} {n:condomino che si lamenta|condomini che si lamentano}"
+   },
+   "fonti": {
+    "mano": "la signora Tagliavini, a richiesta",
+    "discesa": "le discese in cantina",
+    "baratto": "i baratti con il civico 14"
+   },
+   "usi": {
+    "interno": "convincere un interno ad aprire",
+    "fornello": "aggiungere fornelli",
+    "dispensa": "aggiungere dispense",
+    "zerbino": "posare zerbini",
+    "bacheca": "appendere bacheche",
+    "cassetta": "installare cassette delle quote",
+    "portaombrelli": "comprare portaombrelli",
+    "ascensore": "l'ascensore, che resta fuori servizio",
+    "sopralzo": "costruire sopralzi",
+    "verbalizzante": "fare verbali, con i verbalizzanti",
+    "moccolaio": "fare moccoli, con i moccolai",
+    "cantiniere": "mandare i cantinieri in cantina",
+    "fascicolo": "indagare sui condomini",
+    "convocare": "convocare l'assemblea",
+    "parola": "convincere i condomini in assemblea",
+    "lettura": "leggere verbali ad alta voce finché qualcuno se ne va",
+    "busta": "corrompere i condomini in assemblea",
+    "discesa": "scendere in cantina",
+    "dispetto": "fare dispetti al civico 14",
+    "trattato": "firmare trattati con il civico 14",
+    "spia": "mandare spie al civico 14",
+    "aiuto": "aiutare il cantiere del civico 14",
+    "baratto": "barattare con il civico 14"
+   }
+  },
+  "alMinutoEsteso": " al minuto",
+  "pieno": "pieno",
+  "incarichi": "Incarichi",
+  "lavori": "Lavori",
+  "meno": "togli un incarico: {nome}",
+  "piu": "assegna un incarico: {nome}",
+  "fascicolo": "indaga su un condomino",
+  "fascicoloDesc": "Scopri il punto debole {di}. In assemblea {convincerlo|convincerla|convincerli|convincerle} funzionerà sempre.",
+  "completo": "completo",
+  "tra": "tra {tempo}",
+  "spazio": "serve più spazio: {risorsa}",
+  "serve14": "Prima deve alzarsi il 14.",
+  "ordine": "All'ordine del giorno",
+  "convoca": "convoca l'assemblea",
+  "costoSedia": "Se viene respinta si recupera metà dei costi.",
+  "servono": "Servono almeno {n} condomini. Un terzo del palazzo è il numero legale. Un terzo del palazzo sostiene di no.",
+  "dopo": {
+   "reperti": "Prima bisogna scendere in cantina e trovare qualcosa: {ora} su {v}.",
+   "piani14": "L'assemblea non vuole un piano in più. Lo vorrà quando lo avrà il 14.",
+   "sopralzi": "Prima {v:serve|servono} {v} {v:sopralzo|sopralzi}. {ora:Ce n'è|Ce ne sono} {ora}."
+  },
+  "approvate": "Delibere approvate",
+  "nienteAltro": "Nessun punto all'ordine del giorno. L'assemblea si riunisce lo stesso.",
+  "favorevoli": "a favore",
+  "contrari": "contro",
+  "misuraMillesimi": "Millesimi a favore",
+  "misuraTeste": "Presenti a favore",
+  "misura": "{ora}, ne {serve:serve|servono} {serve}",
+  "verdetto": {
+   "passa": "Se si votasse ora: approvata.",
+   "respinta": "Se si votasse ora: respinta.",
+   "doppia": "Se si votasse ora: approvata, tra le altre cose.",
+   "deserta": "Se si votasse ora: non varrebbe. In sala servono almeno {teste} presenti e {soglia} millesimi."
+  },
+  "vale": "{vale|valgono} {m} millesimi",
+  "servonoVoti": "Ogni condomino pesa quanto i suoi millesimi. Per approvare servono due cose: {soglia} millesimi a favore e più di metà dei presenti. Gli indecisi non contano come favorevoli.",
+  "grave": "Decisione grave: servono {soglia} millesimi invece di {solita}.",
+  "presenti": "Presenti",
+  "opinione": {
+   "0": "{indeciso|indecisa|indecisi|indecise}",
+   "1": "{favorevole|favorevoli}",
+   "2": "{convinto|convinta|convinti|convinte}",
+   "3": "{convintissimo|convintissima|convintissimi|convintissime}",
+   "-3": "{contrario|contraria|contrari|contrarie} per sempre",
+   "-2": "molto {contrario|contraria|contrari|contrarie}",
+   "-1": "{contrario|contraria|contrari|contrarie}"
+  },
+  "eccedenti": "Millesimi in eccesso: votano sì e no",
+  "convinci": "convinci",
+  "diventa": "{diventa|diventano} {come}",
+  "diventaPoco": "{diventa|diventano} {come}, non basta",
+  "corrompi": "corrompi",
+  "corrompiNota": "Corrompere funziona sempre. Però un altro dei presenti se ne accorge e si allontana dal sì, e nel palazzo resta un rancore.",
+  "sfinisci": "sfinisci la sala leggendo un verbale",
+  "sfinisciDesc": "Tutti perdono {n} di pazienza. Chi arriva a zero va a casa e non vota.",
+  "vota": "metti ai voti",
+  "pazienza": "pazienza",
+  "noto": "punto debole noto",
+  "sentito": "già {sentito|sentita|sentiti|sentite}",
+  "chiudi": "chiudi la seduta",
+  "esitoVoto": "{favore} millesimi a favore, {contro} contro.",
+  "effetto": "Effetto",
+  "controeffetto": "Effetto contrario",
+  "scendi": "scendi con {n} moccoli",
+  "regolaCantina": "Si cercano cianfrusaglie e oggetti smarriti. Ogni moccolo dura {n} passi: se finiscono prima che tu risalga, perdi quello che hai raccolto.",
+  "trovati": "Finora hai trovato: {cosa}.",
+  "tasche": "In tasca ce ne stanno {n}. Se torni su con qualcosa, la prossima volta ce ne staranno {poi}.",
+  "taschePiene": "In tasca ce ne stanno {n}. Oltre, le tasche fanno ricorso.",
+  "servonoMoccoli": "Servono almeno 6 moccoli.",
+  "luce": "luce per {n} {n:passo|passi}",
+  "uscita": "uscita a {n}",
+  "sacco": "Nel sacco: {n} {n:cianfrusaglia|cianfrusaglie}.",
+  "risali": "risali",
+  "mappa": "Mappa della cantina",
+  "torna": "torna nell'androne",
+  "legenda": "@ tu   A androne   ? qualcosa   * cianfrusaglie   # muro",
+  "frecce": "Frecce, WASD o i pulsanti. Un passo verso l'uscita costa luce come gli altri.",
+  "dove": {
+   "giu": "in basso",
+   "su": "in alto",
+   "destra": "a destra",
+   "sinistra": "a sinistra",
+   "e": "e",
+   "qui": "qui vicino"
+  },
+  "nord": "su",
+  "sud": "giù",
+  "est": "destra",
+  "ovest": "sinistra",
+  "altezza": "Noi {noi} piani. Loro {loro}.",
+  "cantiere": "Il 14 sta costruendo. Finisce tra {tempo}.",
+  "invidia": "Invidia del 14: {n} su {tot}.",
+  "alMassimo": "Il 14 ha raggiunto l'altezza massima consentita dal buon gusto.",
+  "dispetto": "fai un dispetto",
+  "dispettoDesc": "Ogni due dispetti il 14 alza un piano.",
+  "trattato": "proponi un trattato",
+  "trattatoDesc": "Alzano un piano per reciprocità. Un trattato vale due dispetti.",
+  "spia": "spia dalla finestra",
+  "spiaDesc": "Il prossimo dispetto costa il 30% in meno.",
+  "aiuta": "aiuta il cantiere, di nascosto",
+  "aiutaDesc": "Finiscono 25 minuti prima. Nessuno deve saperlo.",
+  "baratta": "baratta",
+  "barattaDesc": "Oggetti inutili contro oggetti inutili. {n:Resta|Restano} {n} {n:quota|quote}.",
+  "crediti": "Crediti edilizi: {n}",
+  "fondamenta": "Fondamenta: {n}. Produzione +{p}%.",
+  "rancori": "Rancori: {n}",
+  "abusiDesc": "I crediti si spendono in abusi. Restano per sempre, come tutti gli abusi.",
+  "costa": "costa {n} {n:credito|crediti}",
+  "fatto": "realizzato",
+  "salva": "copia il salvataggio",
+  "salvato": "Salvataggio copiato.",
+  "salvataggioManuale": "Copia questo testo e conservalo.",
+  "carica": "carica un salvataggio",
+  "caricaTesto": "Incolla qui il salvataggio.",
+  "caricaFatto": "carica",
+  "caricaErrore": "Questo testo non è un salvataggio di Interno 6. La partita in corso non è stata toccata.",
+  "annulla": "annulla",
+  "ricomincia": "ricomincia da capo",
+  "ricominciaSicuro": "La partita verrà cancellata e non si potrà recuperare. Prima, se vuoi, copia il salvataggio.",
+  "ricominciaSi": "cancella tutto",
+  "spegni": "spegni la luce",
+  "accendi": "accendi la luce",
+  "opzioni": "Opzioni",
+  "nonSalva": "Questo browser non permette di salvare. La partita finirà quando chiudi la pagina: copia il salvataggio dalle opzioni.",
+  "errore": "Il gioco non si è caricato. Ricarica la pagina.",
+  "salta": "vai al contenuto",
+  "targa": "Condominio di via del Prugno 12, scala A",
+  "altrove": "Il gioco è aperto in un'altra scheda del browser. Due amministratori sono troppi.",
+  "riprendi": "riprendi qui",
+  "novita": "novità",
+  "prezzoParola": "Convincere costa {n} pettegolezzi a testa.",
+  "ore": "{n} ore",
+  "minuti": "{n} min",
+  "secondi": "{n} s",
+  "oreMinuti": "{o} {o:ora|ore} e {m} {m:minuto|minuti}",
+  "unOra": "un'ora",
+  "unMinuto": "un minuto",
+  "soliMinuti": "{m} minuti",
+  "ora": "ora",
+  "adesso": "meno di un minuto",
+  "versione": "versione {v}",
+  "turno": "Intervento {n}",
+  "serve": "serve",
+  "alle": "Alle {ora} {fatto}",
+  "nessuno": "nessuno",
+  "portati": "{n:Portata|Portate} su {n} {n:cianfrusaglia|cianfrusaglie}.",
+  "condomino": "condomino",
+  "mancaTeste": "A favore {si} {si:presente|presenti} su {teste}. Ne serviva più della metà.",
+  "mancaSoglia": "Non sono bastati: per questa delibera servivano {soglia} millesimi.",
+  "doveBrowser": "La partita è salvata solo in questo browser."
+ }
+}
