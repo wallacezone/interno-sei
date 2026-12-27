@@ -25,8 +25,8 @@ button[aria-disabled] { cursor: default; } button[aria-disabled] .nome { color: 
 .racconto { display: grid; gap: .8rem; } .pulsanti { display: grid; gap: .6rem; justify-items: start; margin-top: 1.6rem; min-height: 9rem; align-content: start; }
 .pulsanti button { display: grid; } .piatti { margin-top: 1.4rem; color: var(--tenue); } .piatti b { color: var(--inchiostro); }
 .cartello { border: 1px solid var(--inchiostro); padding: 1rem 1.2rem; background: var(--foglio); } .targa { display: block; font-weight: 600; margin-bottom: .4rem; }
-.lascito { font-size: 1.1875rem; }
-.passi { margin: 0; padding-left: 1.3rem; display: grid; gap: .45rem; } .rileggi { margin-top: 1.6rem; } .rileggi button { background: none; border: 0; padding: .6rem 0; min-height: 44px; color: var(--tenue); text-decoration: underline; text-underline-offset: .2em; }
+.lascito { font-size: 1.1875rem; } .perche { display: block; margin-top: .3rem; }
+.passi { margin: 0; padding-left: 1.3rem; display: grid; gap: .45rem; } .rileggi { margin-top: 1.6rem; } .rileggi button { background: none; border: 0; padding: .6rem 0; min-height: 44px; color: var(--tenue); text-decoration: underline; text-underline-offset: .2em; } .come .rileggi, [data-baratto] .rileggi { margin-top: .2rem; }
 
 /* le righe: la più recente in alto, quelle di prima scendono e si attenuano */
 .riga { transition: color .4s; } .scorsa { color: var(--tenue); }

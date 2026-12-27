@@ -57,7 +57,7 @@ export function assegna(g, j, n) {
 export function strutturaNota(g, k) {
   if (quanti(g, k)) return true;
   return ({ interno: true, fornello: g.aperti.length >= 4, dispensa: g.aperti.length >= 6, zerbino: g.aperti.length >= 5 && g.r.pettegolezzi > 0, bacheca: g.r.verbali > 0 || g.convocazioni > 0,
-    cassetta: passata(g, 'quote'), portaombrelli: g.discese > 0, ascensore: passata(g, 'ascensore'), sopralzo: passata(g, 'sopraelevazione') })[k];
+    cassetta: passata(g, 'quote'), portaombrelli: g.discese > 0 || passata(g, 'cantinieri'), ascensore: passata(g, 'ascensore'), sopralzo: passata(g, 'sopraelevazione') })[k];
 }
 export const costoStruttura = (g, k) => costo(B.STRUTTURE[k], quanti(g, k));
 export const permessoSopralzo = g => g.piani14 > quanti(g, 'sopralzo');
@@ -87,6 +87,16 @@ export function usi(g, k) {
 export const fonti = (g, k) => [k === 'soffritto' && popolazione(g) < 12 && g.ciclo === 1 && 'mano', k === 'cianfrusaglie' && passata(g, 'cantine') && 'discesa', k === 'quote' && aperto14(g) && 'baratto'].filter(Boolean);
 export const scoperti = (g, k) => Object.keys(B.MESTIERI).filter(j => j !== 'soffriggitore' && B.MESTIERI[j].da[k] && mestiereNoto(g, j) && !g.lav[j]);
 export const spazio = (g, k) => Object.keys(B.STRUTTURE).filter(s => B.STRUTTURE[s].tetto?.[k] && strutturaNota(g, s));
+
+// Quando un costo supera il tetto: quali strutture mancano, e quante, per poterlo mettere da parte.
+export function ampliare(g, c) {
+  const s = { ...g.s }, mancano = {};
+  for (const [k, v] of Object.entries(c)) {
+    const x = spazio(g, k)[0]; if (!x) { if (tetti({ ...g, s })[k] < v) return {}; continue; }
+    while (tetti({ ...g, s })[k] < v && (mancano[x] || 0) < 50) { s[x] = (s[x] || 0) + 1; mancano[x] = (mancano[x] || 0) + 1; }
+  }
+  return mancano;
+}
 
 /* ---------- fascicoli: i punti deboli ---------- */
 export const costoFascicolo = g => costo(B.FASCICOLO, g.noti.length);

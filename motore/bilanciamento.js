@@ -87,7 +87,7 @@ export const ASSEMBLEA = {
 export const FASCICOLO = { base: { pettegolezzi: 15 }, r: 1.12 };
 
 export const PRESTIGIO = {
-  creditiOgni: 250, resaFondamenta: 0.10, resaRancori: 0.01, maxRancori: 40,
+  creditiOgni: 250, resaFondamenta: 0.10, resaRancori: 0.01, maxRancori: 40, troppiRancori: 20,
   abusi: { soppalco: { costo: 3, tetti: 1.25 }, vizio: { costo: 2 }, veranda: { costo: 3 }, silenzioAssenso: { costo: 2 } },
 };
 

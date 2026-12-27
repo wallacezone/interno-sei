@@ -68,8 +68,10 @@ function Costo(c, flussi, tetti) {
   const voci = Object.entries(c), pieno = voci.find(([k, v]) => v > tetti[k]);
   let attesa = 0; for (const [k, v] of voci) if (g.r[k] < v) attesa = Math.max(attesa, flussi[k] > 0 ? (v - g.r[k]) / flussi[k] : Infinity);
   return h('span', { class: 'costo' }, voci.map(([k, v], i) => h('span', { class: g.r[k] < v ? 'manca' : null }, (i ? ' · ' : '') + num(v) + ' ' + t('risorse.' + k))),
-    pieno ? h('span', { class: 'quando' }, ' ' + t('ui.spazio', { risorsa: t('risorse.' + pieno[0]) })) : attesa > 0 && attesa < 172800 ? h('span', { class: 'quando' }, ' ' + t('ui.tra', { tempo: tempo(attesa) })) : null);
+    pieno ? h('span', { class: 'quando' }, ' ' + (DaCostruire(c) ? t('ui.spazioCon', { cosa: DaCostruire(c) }) : t('ui.spazio', { risorsa: t('risorse.' + pieno[0]) }))) : attesa > 0 && attesa < 172800 ? h('span', { class: 'quando' }, ' ' + t('ui.tra', { tempo: tempo(attesa) })) : null);
 }
+// «6 portaombrelli e 2 cassette delle quote»: che cosa costruire perché un costo ci stia. Vuoto se ci sta già.
+const DaCostruire = c => Object.entries(Z.ampliare(g, c)).map(([k, n]) => t(`strutture.${k}.conta`, { n })).join(` ${t('ui.dove.e')} `);
 const Voce = (chiave, nome, desc, c, fa, D, extra = true, n = null, nota = null) => {
   const ok = extra && (!c || Z.puo(g, c));
   return h('li', { key: chiave }, Bottone(nome, fa, ok, { 'data-azione': chiave, class: 'voce' }, n ? h('span', { class: 'quanti' }, num(n)) : null, h('span', { class: 'desc' }, desc), nota ? h('span', { class: 'quando' }, nota) : c && Costo(c, D.f, D.t)));
@@ -166,7 +168,7 @@ function Assemblea(D) {
   else { const ok = S.condizione(g, d), [k, v] = d.dopo || [], gia = S.decisa(g, d.id); corpo = [h('h3', null, t(`delibere.${d.id}.nome`)), ok && d.dopo && h('p', null, t(`delibere.${d.id}.perche`)), h('p', null, h('b', null, t('ui.effetto') + ': '), t(`delibere.${d.id}.desc`)), !(gia && ok) && h('p', { class: 'nota' }, t('ui.servonoVoti', { soglia: d.soglia || B.ASSEMBLEA.soglia })), d.soglia && !(gia && ok) && h('p', { class: 'nota' }, t('ui.grave', { soglia: d.soglia, solita: B.ASSEMBLEA.soglia })), ok && Doppia(d.id), ok && Decisa(d.id),
     ok ? [!gia && h('p', { class: 'nota' }, t('ui.prezzoParola', { n: num(d.parola) }) + ' ' + t('ui.costoSedia')), h('ul', { class: 'voci' }, Voce('convoca', t('ui.convoca'), '', d.costo, () => fai(S.convoca, d.id), D, !E.occupato(g))), Occupato()] : h('p', { class: 'attesa' }, t('ui.dopo.' + k, { v, ora: k === 'sopralzi' ? E.quanti(g, 'sopralzo') : g[k] })), !ok && k === 'piani14' && Bottone(t('ui.vai14'), () => vai('civico14'), true, { 'data-azione': 'vaiCivico14' })]; }
   return [h('section', { key: 'ordine', class: 'ordine' }, h('h2', null, t('ui.ordine')), corpo),
-    g.delibere.length > 0 && h('section', { key: 'approvate' }, h('h2', null, t('ui.approvate')), h('ul', { class: 'elenco' }, g.delibere.map(id => h('li', { key: id }, h('b', null, t(`delibere.${id}.nome`)), ' ', t(`delibere.${id}.desc`), g.doppie.includes(id) && esiste(`delibere.${id}.contro`) ? ` ${t('ui.doppia.elenco')} ${t(`delibere.${id}.contro`)}` : ''))))];
+    g.delibere.length > 0 && h('section', { key: 'approvate' }, h('h2', null, t('ui.approvate')), h('ul', { class: 'elenco' }, g.delibere.map(id => h('li', { key: id }, h('b', null, t(`delibere.${id}.nome`)), ' ', t(`delibere.${id}.desc`), g.doppie.includes(id) && esiste(`delibere.${id}.contro`) ? ` ${t('ui.doppia.elenco')} ${t(`delibere.${id}.contro`)}` : '')))), Rancori()];
 }
 const mancava = (e, a) => e.tipo === 'deserta' ? '' : e.si <= e.teste / 2 ? t('ui.mancaTeste', { si: e.si, teste: e.teste }) : e.favore < a.soglia ? t('ui.mancaSoglia', { soglia: a.soglia }) : '';
 // Le due condizioni per approvare, una barra ciascuna: la tacca è quanto serve.
@@ -232,17 +234,26 @@ function Civico(D) {
   return [
     h('section', { key: 'ora14', class: 'adesso' }, h('h2', null, t('ui.viaAdesso')), h('p', { class: 'grande' }, t('ui.ora14.' + ora, { tempo: tempo(g.cantiere), nome: d ? t(`delibere.${d.id}.nome`) : '' })), h('p', { class: 'nota' }, t('ui.altezza', { noi: 5 + nostri, loro: 5 + g.piani14 })),
       g.cantiere > 0 && ora !== 'cantiere' && h('p', { key: 'c', class: 'nota' }, t('ui.ora14.cantiere', { tempo: tempo(g.cantiere) })), dove && Bottone(t(dove === 'scala' ? 'ui.vaiScala' : 'ui.viaVai'), () => vai(dove), true, { 'data-azione': 'vai14', class: 'pronto' })),
-    h('section', { key: 'come14', class: 'come' }, h('h2', null, t('ui.come14')), spiega && h('ol', null, grezzo('ui.passi14').map((x, i) => h('li', { key: i }, x))), spiega && h('p', { class: 'nota' }, t('ui.perche14')), Bottone(t(spiega ? 'ui.viaNascondi' : 'ui.viaMostra'), () => { come14 = !spiega; disegna(); }, true, { 'data-azione': 'come14', 'aria-expanded': String(spiega) })),
+    h('section', { key: 'come14', class: 'come' }, h('h2', null, t('ui.come14')), spiega && h('ol', null, grezzo('ui.passi14').map((x, i) => h('li', { key: i }, x))), spiega && h('p', { class: 'nota' }, t('ui.perche14')), spiega && Bottone(t('ui.viaNascondi'), () => { come14 = false; disegna(); }, true, { 'data-azione': 'come14' }), Rileggi('civico14')),
     !fermi && h('section', { key: 'alza14', class: 'alza14' }, h('h2', null, t(g.cantiere ? 'ui.mentre14' : 'ui.alza14')), h('ul', { class: 'voci' }, g.cantiere ? Voce('aiuta', t('ui.aiuta'), t('ui.aiutaDesc'), Z.costo(B.CIVICO14.aiuto, 0), () => fai(Z.aiuta), D) : null,
       p && Voce('dispetto', t('ui.dispetto'), t('ui.dispettoDesc'), Z.costoDispetto(g), () => fai(Z.dispetto), D, true, g.dispetti), p && Voce('trattato', t('ui.trattato'), t('ui.trattatoDesc'), Z.costoTrattato(g), () => fai(Z.trattato), D, true, g.trattati),
       !g.spiato && Voce('spia', t('ui.spia'), t('ui.spiaDesc'), Z.costoSpia(g), () => fai(Z.spia), D)), D.f.cianfrusaglie <= 0 && g.r.cianfrusaglie < (g.cantiere ? B.CIVICO14.aiuto.base : Z.costoDispetto(g)).cianfrusaglie && h('p', { key: 'q' }, t('ui.roba14')), g.spiato && h('p', { key: 's', class: 'nota' }, t('ui.spiato14')), p && h('p', { key: 'r', class: 'nota' }, t('ui.conto14'))),
-    h('section', { key: 'affari14' }, h('h2', null, t('ui.affari14')), h('ul', { class: 'voci' }, Voce('baratta', t('ui.baratta'), t('ui.barattaDesc', { n: num(Z.premioBaratto(g)) }), Z.costoBaratto(g), () => fai(Z.baratta), D))),
+    Baratto(D),
   ];
 }
 
 /* ---------- abusi ---------- */
+function Baratto(D) {
+  const n = Z.premioBaratto(g), posto = Math.max(0, Math.floor(D.t.quote - g.r.quote));
+  return h('section', { key: 'baratto', 'data-baratto': '' }, h('h2', null, t('ui.spiega.baratto.titolo')), h('ul', { class: 'voci' }, Voce('baratta', t('ui.baratta'), t('ui.barattaDesc', { n }), Z.costoBaratto(g), () => fai(Z.baratta), D, posto > 0, null, posto ? null : t('ui.barattaPieno'))),
+    posto > 0 && posto < n && h('p', { key: 'poco' }, t('ui.barattaPoco', { n: posto })), h('p', { key: 'come', class: 'rileggi' }, Bottone(t('ui.barattaCome'), () => Spiega('baratto'), true, { 'data-azione': 'spiega-baratto' })));
+}
+
+const quantoRancore = n => Math.round(Math.min(n, B.PRESTIGIO.maxRancori) * B.PRESTIGIO.resaRancori * 100);
+const SogliaRancori = n => t(n > B.PRESTIGIO.troppiRancori ? 'ui.rancoriTroppi' : 'ui.rancoriPochi', { max: B.PRESTIGIO.troppiRancori }), EffettoRancori = () => t('ui.rancoriEffetto', { p: quantoRancore(g.rancori) }) + ' ' + SogliaRancori(g.rancori);
+const Rancori = () => g.rancori > 0 && h('section', { key: 'ranc', 'data-rancori': g.rancori }, h('p', { class: 'nota' }, t('ui.rancoriPalazzo', { n: g.rancori }) + (g.ciclo > 1 ? ' ' + EffettoRancori() : '')), Bottone(t('ui.spiega.rancori.titolo'), () => Spiega('rancori'), true, { 'data-azione': 'spiega-rancori' }));
 function Abusi() {
-  return h('section', { key: 'ab' }, h('h2', null, t('ui.schede.abusi')), h('p', null, t('ui.crediti', { n: g.crediti })), h('p', null, t('ui.fondamenta', { n: g.fondamenta, p: g.fondamenta * 10 })), h('p', null, t('ui.rancori', { n: g.rancori })), h('p', { class: 'nota' }, t('ui.abusiDesc')),
+  return h('section', { key: 'ab' }, h('h2', null, t('ui.schede.abusi')), h('p', null, t('ui.crediti', { n: g.crediti })), h('p', null, t('ui.fondamenta', { n: g.fondamenta, p: g.fondamenta * 10 })), h('p', null, t('ui.rancori', { n: g.rancori }) + (g.rancori ? '. ' + EffettoRancori() : '')), h('p', { class: 'nota' }, t('ui.abusiDesc')),
     h('ul', { class: 'voci' }, Object.entries(B.PRESTIGIO.abusi).map(([k, a]) => { const mio = g.abusi.includes(k); return h('li', { key: k }, Bottone(t(`abusi.${k}.nome`), () => fai(Z.compraAbuso, k), !mio && g.crediti >= a.costo, { 'data-azione': 'abuso-' + k, class: 'voce' }, h('span', { class: 'desc' }, t(`abusi.${k}.desc`)), h('span', { class: 'costo' }, mio ? t('ui.fatto') : t('ui.costa', { n: a.costo })))); })));
 }
 
@@ -256,7 +267,7 @@ function Buio() {
 function Collaudo() {
   const l = Z.lascito(g), tutte = [...grezzo('collaudo.righe'), t('collaudo.fondamenta', { n: l.fondamenta, p: l.fondamenta * 10 }), t('collaudo.crediti', { n: l.crediti }), l.rancori ? t('collaudo.rancori', { n: l.rancori }) : t('collaudo.nessunRancore')];
   if (collaudoRiga < tutte.length && performance.now() >= prossimaRiga) { annunci.textContent = tutte[collaudoRiga]; prossimaRiga = performance.now() + 900 + tutte[collaudoRiga].length * 22; collaudoRiga++; }
-  return h('main', { key: 'coll', class: 'scena' }, h('div', { class: 'racconto recente' }, tutte.slice(0, collaudoRiga).map((r, i) => h('p', { key: i, class: 'riga nuova' + (i >= tutte.length - 3 ? ' lascito' : i < collaudoRiga - 1 ? ' scorsa' : '') }, r)).reverse()),
+  return h('main', { key: 'coll', class: 'scena' }, h('div', { class: 'racconto recente' }, tutte.slice(0, collaudoRiga).map((r, i) => h('p', { key: i, class: 'riga nuova' + (i >= tutte.length - 3 ? ' lascito' : i < collaudoRiga - 1 ? ' scorsa' : '') }, r, i === tutte.length - 1 && l.rancori > 0 && h('span', { class: 'nota perche' }, [t('collaudo.rancoriDa', { piu: l.rancori > g.rancori ? t('collaudo.rancoriPiu') : '' }), t('collaudo.rancoriFanno', { p: quantoRancore(l.rancori) }), SogliaRancori(l.rancori)].join(' ')))).reverse()),
     h('div', { class: 'pulsanti' }, collaudoRiga >= tutte.length && Bottone(t('collaudo.firma'), () => { Z.ristruttura(g); Diario?.partita(g, 'ristrutturata'); righe = []; coda = []; giaVisti = []; letti = g.scritti; luce = false; scheda = 'scala'; salva(); disegna(); scrollTo(0, 0); }, true, { 'data-azione': 'firma' })));
 }
 function schedeAperte() { return ['scala', g.aperti.length >= 3 && 'interni', g.aperti.length >= 6 && 'assemblea', g.delibere.includes('cantine') && 'cantine', g.delibere.includes('civico14') && 'civico14', g.ciclo > 1 && 'abusi'].filter(Boolean); }
@@ -264,7 +275,7 @@ function Palazzo() {
   const D = { f: E.flussi(g), t: E.tetti(g) }, aperte = schedeAperte(), verbale = scheda === 'assemblea' && g.assemblea ? g.assemblea.verbale : []; if (!aperte.includes(scheda)) scheda = 'scala';
   const vista = { scala: Scala, interni: Interni, assemblea: Assemblea, cantine: Cantine, civico14: Civico, abusi: Abusi }[scheda](D);
   return h('div', { key: 'palazzo', class: 'palazzo' + (performance.now() - entrato < 1500 ? ' entra' : '') + (g.aperti.length < 3 ? ' ampio' : '') + (scheda === 'cantine' && g.cantina && !g.cantina.esito ? ' in-cantina' : scheda === 'assemblea' && g.assemblea && !g.assemblea.esito ? ' in-seduta' : '') }, h('header', { key: 'capo', class: 'capo' }, h('h1', null, t('ui.titolo')), h('p', { class: 'sintesi' }, `${num(E.popolazione(g))} ${t(E.popolazione(g) === 1 ? 'ui.condomino' : 'ui.condomini')}`, g.convocazioni > 0 ? `, ${num(g.millesimi)} ${t('ui.millesimi')}` : ''), aperte.length > 1 && h('nav', { class: aperte.length > 4 ? 'fitta' : null }, aperte.map(s => h('button', { key: s, type: 'button', 'aria-current': s === scheda ? 'page' : null, 'data-scheda': s, onclick: () => { scheda = s; viste.add(s); disegna(); scrollTo(0, 0); } }, t('ui.schede.' + s), !viste.has(s) && h('span', { class: 'punto', 'aria-label': t('ui.novita') }))))),
-    Risorse(D), h('main', { key: 'm-' + scheda, class: 'vista' }, vista, !g.assemblea && !g.cantina && (scheda === 'scala' ? g.aperti.length >= 3 && g.ciclo === 1 && Rileggi('interni') : NOVITA.includes(scheda) && Rileggi(scheda))),
+    Risorse(D), h('main', { key: 'm-' + scheda, class: 'vista' }, vista, !g.assemblea && !g.cantina && (scheda === 'scala' ? g.aperti.length >= 3 && g.ciclo === 1 && Rileggi('interni') : scheda !== 'civico14' && NOVITA.includes(scheda) && Rileggi(scheda))),
     h('aside', { key: 'reg', class: 'registro', 'aria-label': t('ui.registro') }, verbale.map((r, i) => Frase({ key: 'v' + i, class: 'riga nuova' + (i < verbale.length - 1 ? ' scorsa' : '') }, 'v' + i, r.k, t(r.k, r.p))).reverse(), Righe()),
     h('footer', { key: 'piede' }, h('button', { type: 'button', 'data-azione': 'luce', onclick: spegni }, t(document.body.classList.contains('notte') ? 'ui.accendi' : 'ui.spegni')), h('button', { type: 'button', 'data-azione': 'opzioni', onclick: opzioni }, t('ui.opzioni'))));
 }
@@ -295,19 +306,20 @@ function apri(titolo, ...corpo) { dettaglio = null; Diario?.scrivi('FINESTRA', t
 const chiudi = () => finestra.close();
 const avviso = testo => apri(t('ui.titolo'), h('p', null, testo), Bottone(t('assenza.firma'), chiudi));
 // Ogni meccanica nuova si presenta una volta: prima perché esiste, nella storia, poi come funziona. Si rilegge dalla sua scheda.
-const NOVITA = ['interni', 'assemblea', 'cantine', 'civico14'], PASSI = { civico14: 'ui.passi14' }, detta = k => g.usati.includes('·s:' + k), comparsa = k => g.fase === 'scala' && schedeAperte().includes(k);
+const NOVITA = ['interni', 'assemblea', 'cantine', 'civico14', 'rancori', 'abusi', 'baratto'], PASSI = { civico14: 'ui.passi14' }, NOTE = { civico14: 'ui.perche14' }, detta = k => g.usati.includes('·s:' + k);
+const comparsa = k => g.fase === 'scala' && (k === 'rancori' ? g.rancori > 0 && (g.ciclo === 1 || detta('abusi')) : k === 'abusi' ? g.ciclo > 1 && g.usati.includes('·fine') : k === 'baratto' ? scheda === 'civico14' && Z.puo(g, Z.costoBaratto(g)) : schedeAperte().includes(k));
 let chiusaAlle = 0; finestra.addEventListener('close', () => { chiusaAlle = performance.now(); });
 function presenta() {
   const ora = performance.now(); if (finestra.open || document.hidden || g.fase !== 'scala' || g.assemblea || g.cantina || coda.length || !radice.querySelector('.palazzo') || ora < prossimaRiga + 600 || ora < chiusaAlle + 600) return;
   const k = NOVITA.find(k => comparsa(k) && !detta(k)); if (k) { g.usati.push('·s:' + k); salva(); Spiega(k); }
 }
 function giaSpiegate() { // partite cominciate prima dei riquadri: quello che è già aperto non si ripresenta tutto insieme
-  if (g.usati.includes('·spiega')) return; g.usati.push('·spiega'); for (const k of NOVITA) if ((comparsa(k) || g.ciclo > 1 || g.fase === 'collaudo') && !detta(k)) g.usati.push('·s:' + k);
+  if (g.usati.includes('·spiega')) return; g.usati.push('·spiega'); const vecchie = g.ciclo > 1 || g.fase === 'collaudo' ? NOVITA.slice(0, 4) : []; for (const k of NOVITA) if ((comparsa(k) || vecchie.includes(k) || (k === 'rancori' && g.rancori > 0)) && !detta(k)) g.usati.push('·s:' + k);
 }
 function Spiega(k) {
-  const K = 'ui.spiega.' + k + '.';
-  apri(t(K + 'titolo'), h('p', { class: 'riga' }, t(K + 'storia')), h('h3', null, t('ui.spiega.come')), h('ol', { class: 'passi' }, grezzo(PASSI[k] || K + 'passi').map((x, i) => h('li', { key: i }, x))),
-    h('div', { class: 'fila' }, Bottone(t(K + 'vai'), () => { chiudi(); vai(k === 'interni' ? 'scala' : k); }, true, { 'data-azione': 'spiegaVai', class: 'pronto' }), Bottone(t('ui.spiega.capito'), chiudi, true, { 'data-azione': 'capito' })));
+  const K = 'ui.spiega.' + k + (['rancori', 'baratto'].includes(k) && g.ciclo > 1 ? '2.' : '.'), va = esiste(K + 'vai');
+  apri(t('ui.spiega.' + k + '.titolo'), h('p', { class: 'riga' }, t(K + 'storia')), h('h3', null, t('ui.spiega.come')), h('ol', { class: 'passi' }, grezzo(PASSI[k] || K + 'passi').map((x, i) => h('li', { key: i }, x))), NOTE[k] && h('p', { class: 'nota' }, t(NOTE[k])),
+    h('div', { class: 'fila' }, va && Bottone(t(K + 'vai'), () => { chiudi(); vai(k === 'interni' ? 'scala' : k); }, true, { 'data-azione': 'spiegaVai', class: 'pronto' }), Bottone(t('ui.spiega.capito'), chiudi, true, { 'data-azione': 'capito', class: va ? null : 'pronto' })));
 }
 const Rileggi = k => h('p', { key: 'rileggi-' + k, class: 'rileggi' }, Bottone(t('ui.spiega.rileggi'), () => Spiega(k), true, { 'data-azione': 'spiega-' + k }));
 function spegni() { const n = document.body.classList.toggle('notte'); F.preferenza.scrivi('notte', n ? '1' : ''); disegna(); }

@@ -22,7 +22,7 @@ export function convoca(g, id) {
   for (const [k, v] of Object.entries(d.costo)) g.r[k] -= v;
   g.convocazioni++;
   annota(g, 'prima.' + (id === 'demolizione' ? id : g.convocazioni), null, true); // la prima convocazione va sempre deserta
-  const umore = (d.umore || 0) - (g.ciclo > 1 ? 1 : 0) * (g.rancori > 20 ? 1 : 0);
+  const umore = (d.umore || 0) - (g.ciclo > 1 ? 1 : 0) * (g.rancori > B.PRESTIGIO.troppiRancori ? 1 : 0);
   const siede = u => { const U = B.UNITA[u]; const s = u === 6 ? -3 : Math.max(-3, Math.min(2, U.s + umore + Math.floor(caso(g) * 3) - 1)); return { u, m: U.m, s, p: U.p + Math.floor(caso(g) * 3), noto: g.noti.includes(u), sentito: false }; };
   let dentro = g.aperti.filter(u => caso(g) < A.presenza || u === A.presidente);
   for (const u of g.aperti) if (dentro.length < A.minimo && !dentro.includes(u)) dentro.push(u);

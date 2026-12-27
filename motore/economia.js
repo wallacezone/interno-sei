@@ -66,13 +66,12 @@ export function cantiere(g, secondi) {
   if (g.cantiere <= 0) { g.cantiere = 0; g.piani14++; annota(g, 'quattordici.piano.' + g.piani14, null, true); }
 }
 
+const inizio = {};
 function passo(g, t, m) {
   const r = g.r, pop = popolazione(g);
+  for (const k of B.RISORSE) inizio[k] = r[k];
   const metti = (k, v) => {
-    const x = r[k] + v, y = Math.max(0, Math.min(Math.max(t[k], r[k]), x));
-    if (x > y && v > 0) g.persi[k] = (g.persi[k] || 0) + x - y;
-    if (k === 'quote' && y > r[k]) g.incassate += y - r[k];
-    r[k] = y;
+    r[k] = Math.max(0, r[k] + v);
   };
   metti('soffritto', soffriggitori(g) * B.MESTIERI.soffriggitore.da.soffritto * m.soffritto - pop * B.CONSUMO_SOFFRITTO);
   const fame = r.soffritto <= 0 && pop > 1 ? 0.5 : 1;
@@ -84,6 +83,11 @@ function passo(g, t, m) {
     if (f <= 0) continue;
     if (M.usa) for (const k in M.usa) metti(k, -M.usa[k] * q * f);
     for (const k in M.da) metti(k, M.da[k] * q * m[k] * f * fame);
+  }
+  // Il tetto si applica alla fine: chi consuma non deve lasciare la risorsa un soffio sotto il pieno per sempre.
+  for (const k of B.RISORSE) {
+    const y = Math.max(t[k], inizio[k]); if (r[k] > y) { g.persi[k] = (g.persi[k] || 0) + r[k] - y; r[k] = y; }
+    if (k === 'quote' && r[k] > inizio[k]) g.incassate += r[k] - inizio[k];
   }
   cantiere(g, 1);
   g.tempo++;

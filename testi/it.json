@@ -292,7 +292,8 @@
     "1": "Installata una dispensa con il lucchetto. La chiave è al sicuro, dentro la dispensa.",
     "4": "La quarta dispensa contiene la terza.",
     "8": "Otto dispense. In una abita uno studente."
-   }
+   },
+   "conta": "{n} {n:dispensa|dispense}"
   },
   "zerbino": {
    "nome": "zerbino",
@@ -301,7 +302,8 @@
     "1": "Uno zerbino con scritto «Benvenuti». Viene chiesto di precisare chi.",
     "3": "Sotto il terzo zerbino c'è una chiave. Sotto la chiave c'è un altro zerbino.",
     "5": "Sul quinto zerbino c'è scritto «Pulirsi i piedi prima di usare lo zerbino»."
-   }
+   },
+   "conta": "{n} {n:zerbino|zerbini}"
   },
   "bacheca": {
    "nome": "bacheca",
@@ -310,7 +312,8 @@
     "1": "Installata una bacheca. Il primo avviso chiede chi ha installato la bacheca.",
     "3": "Sulla bacheca compare «Chi ha preso il geranio lo riporti». Sotto, un'altra mano: «No».",
     "5": "Gli avvisi coprono la bacheca. Serve un avviso che lo dica."
-   }
+   },
+   "conta": "{n} {n:bacheca|bacheche}"
   },
   "cassetta": {
    "nome": "cassetta delle quote",
@@ -319,7 +322,8 @@
     "1": "Una cassetta con scritto «Quote». Qualcuno ha aggiunto a penna: «degli altri».",
     "4": "La quarta cassetta ha una fessura finta. È quella che si riempie prima.",
     "7": "Le cassette sono sette. Ne basterebbe una, ma bisognerebbe votare quale."
-   }
+   },
+   "conta": "{n} {n:cassetta delle quote|cassette delle quote}"
   },
   "portaombrelli": {
    "nome": "portaombrelli",
@@ -327,7 +331,8 @@
    "testi": {
     "1": "Un portaombrelli nell'androne. Ci sono già dentro due ombrelli, bagnati. Non piove da giovedì.",
     "3": "Il terzo portaombrelli è stato trovato in cantina. Era in un portaombrelli."
-   }
+   },
+   "conta": "{n} {n:portaombrelli|portaombrelli}"
   },
   "ascensore": {
    "nome": "ascensore (fuori servizio)",
@@ -660,7 +665,10 @@
   "crediti": "Crediti edilizi: {n}, riconosciuti. Si spendono in abusi.",
   "rancori": "Rancori: {n}. Hanno retto meglio del cemento.",
   "nessunRancore": "Rancori: nessuno. Il collaudatore chiede di controllare meglio.",
-  "firma": "firma il collaudo"
+  "firma": "firma il collaudo",
+  "rancoriDa": "Uno per ogni busta che hai dato in assemblea{piu}.",
+  "rancoriPiu": ", più uno del civico 14, che tiene il conto dei dispetti",
+  "rancoriFanno": "Nel palazzo nuovo ci si lamenta di più: lamentele e verbali +{p}%."
  },
  "fine": {
   "titolo": "Fine del primo ciclo",
@@ -895,7 +903,7 @@
   "aiuta": "aiuta il cantiere, di nascosto",
   "aiutaDesc": "Finiscono 25 minuti prima. Nessuno deve saperlo.",
   "baratta": "baratta",
-  "barattaDesc": "Oggetti inutili contro oggetti inutili. {n:Resta|Restano} {n} {n:quota|quote}.",
+  "barattaDesc": "Dai al 14 le tue cianfrusaglie e ricevi {n} {n:quota|quote}.",
   "crediti": "Crediti edilizi: {n}",
   "fondamenta": "Fondamenta: {n}. Produzione +{p}%.",
   "rancori": "Rancori: {n}",
@@ -944,7 +952,6 @@
   "mancaSoglia": "Non sono bastati: per questa delibera servivano {soglia} millesimi.",
   "doveBrowser": "La partita è salvata solo in questo browser.",
   "viaAdesso": "Adesso",
-  "viaMostra": "come funziona",
   "viaNascondi": "ho capito",
   "viaVai": "vai all'assemblea",
   "ora14": {
@@ -967,7 +974,6 @@
   "mentre14": "Mentre costruisce",
   "conto14": "Il 14 tiene il conto. Con molti dispetti e pochi trattati, alla fine del ciclo resta un rancore in più.",
   "spiato14": "Hai già spiato: il prossimo dispetto costa il 30% in meno.",
-  "affari14": "Per fare quote",
   "vaiScala": "vai alla Scala A",
   "vai14": "vai al civico 14",
   "roba14": "Le cianfrusaglie si trovano in cantina: scendi e riporta su un sacco.",
@@ -1045,8 +1051,63 @@
     "titolo": "Il civico 14",
     "storia": "Dalla finestra trovata in cantina si vede il palazzo di fronte. È alto come il nostro, e ai condomini va bene così. Se fosse più alto, vorrebbero un piano in più anche loro.",
     "vai": "vai al civico 14"
+   },
+   "rancori": {
+    "titolo": "I rancori",
+    "storia": "Qualcuno ha visto passare la busta. In assemblea non ha detto niente. Lo ha detto dopo, sulle scale, a tutti quelli che incontrava.",
+    "passi": [
+     "Nasce un rancore ogni volta che corrompi qualcuno. I rancori non si cancellano.",
+     "Per adesso non cambiano niente. Più avanti sì: chi ha un rancore si lamenta di più, e con le lamentele si fanno i verbali.",
+     "Pochi fanno comodo. Oltre i 20, invece, i condomini arriveranno in assemblea più contrari.",
+     "Per non averne, convinci con i pettegolezzi invece di corrompere."
+    ]
+   },
+   "rancori2": {
+    "storia": "Il palazzo è stato rifatto da capo. I rancori no: i condomini si ricordano ogni busta, e chi l'ha presa al posto loro.",
+    "passi": [
+     "Nasce un rancore ogni volta che corrompi qualcuno. I rancori non si cancellano.",
+     "Chi ha un rancore si lamenta di più. Ogni rancore dà +1% di lamentele e verbali, fino a +40%.",
+     "Pochi fanno comodo. Oltre i 20, invece, i condomini arrivano in assemblea più contrari."
+    ]
+   },
+   "abusi": {
+    "titolo": "Gli abusi edilizi",
+    "storia": "Il collaudo ha riconosciuto dei crediti edilizi. Non sono soldi: valgono solo per opere che non si potrebbero fare. Il collaudatore ha lasciato un listino.",
+    "passi": [
+     "I crediti si spendono in abusi, nella scheda Abusi. Ogni abuso resta per sempre.",
+     "Le fondamenta aumentano già tutta la produzione. Non devi fare niente."
+    ],
+    "vai": "vai agli abusi"
+   },
+   "baratto": {
+    "titolo": "Il baratto",
+    "storia": "Anche il civico 14 ha la cantina piena di cose inutili. Sono diverse dalle nostre, quindi i nostri condomini le vogliono, e per averle pagano le quote. Di là succede lo stesso.",
+    "passi": [
+     "Dai al 14 le tue cianfrusaglie e ricevi subito delle quote. I sollecitatori ci mettono di più.",
+     "Ogni volta lo scambio cresce del 10%: dai più cianfrusaglie e ricevi più quote. Dal quindicesimo in poi resta uguale.",
+     "Se non hai spazio per le quote che arrivano, quelle in più vanno perse. Barattare conviene quando le hai appena spese.",
+     "Le cianfrusaglie servono anche per i portaombrelli e i piani in più. Non darle via tutte."
+    ]
+   },
+   "baratto2": {
+    "storia": "Anche il civico 14 ha la cantina piena di cose inutili. Sono diverse dalle nostre, quindi i nostri condomini le vogliono, e per averle pagano le quote. Di là succede lo stesso.",
+    "passi": [
+     "Dai al 14 le tue cianfrusaglie e ricevi subito delle quote. I sollecitatori ci mettono di più.",
+     "Ogni volta lo scambio cresce del 10%: dai più cianfrusaglie e ricevi più quote. Dal quindicesimo in poi resta uguale.",
+     "Se non hai spazio per le quote che arrivano, quelle in più vanno perse. Barattare conviene quando le hai appena spese.",
+     "Le cianfrusaglie servono anche per i portaombrelli e i piani in più. Non darle via tutte.",
+     "Il settimo baratto dà anche un credito edilizio, da spendere in abusi. Succede una volta sola per palazzo."
+    ]
    }
-  }
+  },
+  "barattaCome": "come funziona il baratto",
+  "barattaPieno": "Le quote sono al massimo: prima spendine un po', altrimenti non ricevi niente.",
+  "barattaPoco": "Hai spazio per {n} {n:quota|quote}. Quelle in più andrebbero perse.",
+  "rancoriEffetto": "Lamentele e verbali +{p}%.",
+  "rancoriPalazzo": "Rancori nel palazzo: {n}.",
+  "rancoriPochi": "Oltre i {max}, i condomini arriverebbero in assemblea più contrari.",
+  "rancoriTroppi": "Sono più di {max}: i condomini arrivano in assemblea più contrari.",
+  "spazioCon": "non ci stanno: costruisci prima {cosa}"
  },
  "nuovi": {
   "1": "Al sesto piano arrivano il signor Settimi, la signora Corbetta e i gemelli Rota.",
