@@ -102,7 +102,7 @@ export function avanza(g, n) {
 // Da chiamare solo con il giocatore presente: conta l'attenzione e riempie i silenzi troppo lunghi.
 export function presente(g, n = 1) {
   g.attivo += n;
-  if (g.fase !== 'scala' || g.assemblea || g.cantina || g.attivo - g.novita < B.FUORI_PROGRAMMA.quiete) return;
+  if (g.fase !== 'scala' || occupato(g) || g.attivo - g.novita < B.FUORI_PROGRAMMA.quiete) return;
   const eccede = g.millesimi > 1000;
   for (let i = 1; i <= B.FUORI_PROGRAMMA.quanti; i++) {
     if (i <= 3 && !eccede) continue; // i primi tre parlano dei millesimi eccedenti
@@ -141,3 +141,7 @@ export function contributi(g) {
 }
 // Flusso netto al secondo, lontano dai tetti.
 export const flussi = g => Object.fromEntries(Object.entries(contributi(g)).map(([k, v]) => [k, v.reduce((a, x) => a + x.v, 0)]));
+// Che cosa tiene occupato il giocatore, con il nome della scheda. Una discesa già finita non conta:
+// resta sullo schermo finché non la si chiude, ma non deve impedire di fare altro.
+export const occupato = g => g.assemblea ? 'assemblea' : g.cantina && !g.cantina.esito ? 'cantine' : null;
+export function sgombra(g) { if (g.cantina?.esito) g.cantina = null; }

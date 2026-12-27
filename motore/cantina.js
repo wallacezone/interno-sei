@@ -1,6 +1,6 @@
 // Cantine: una mappa per ciclo, un moccolo ogni tre passi, correnti d'aria anche al ritorno.
 import * as B from './bilanciamento.js';
-import { annota, caso, tetti } from './economia.js';
+import { annota, caso, occupato, sgombra, tetti } from './economia.js';
 
 const C = B.CANTINA, ID = (x, y) => y * C.largo + x;
 export const INGRESSO = { x: C.largo >> 1, y: 0 };
@@ -25,8 +25,9 @@ export const semeMappa = g => 7001 + g.ciclo * 131 + g.seminato;
 export const borsa = g => Math.min(C.maxBorsa, Math.round(C.borsa * C.rBorsa ** g.discese));
 
 export function scendi(g) {
-  if (g.cantina || g.assemblea || !g.delibere.includes('cantine')) return false;
+  if (occupato(g) || !g.delibere.includes('cantine')) return false;
   const n = Math.min(borsa(g), Math.floor(g.r.moccoli)); if (n < 6) return false;
+  sgombra(g);
   g.r.moccoli -= n;
   g.cantina = { ...INGRESSO, luce: n * C.passi, sacco: 0, presi: [], visti: [], trovato: 0, testi: [], esito: null };
   guarda(g); return true;

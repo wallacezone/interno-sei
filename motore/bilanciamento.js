@@ -28,7 +28,7 @@ export const STRUTTURE = {
   ascensore:     { base: { quote: 200, cianfrusaglie: 20 }, r: 1.45, resa: { pettegolezzi: 0.12 } },
   sopralzo:      { base: { quote: 900, cianfrusaglie: 150, verbali: 40 }, r: 1.15, max: 4 },
 };
-export const SOPRALZO = { millesimi: 51, condomini: 3 };
+export const SOPRALZO = { millesimi: 51, condomini: 3, primo: 21 }; // dall'interno 21 in su
 export const SOGLIA_REVISIONE = 1200; // un quinto oltre i mille
 
 export const CIVICO14 = {

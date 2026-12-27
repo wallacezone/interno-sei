@@ -1,6 +1,6 @@
 // Assemblee. Si vince con la maggioranza dei presenti e un terzo del valore (metà per le decisioni gravi), art. 1136.
 import * as B from './bilanciamento.js';
-import { annota, caso, quanti } from './economia.js';
+import { annota, caso, occupato, quanti, sgombra } from './economia.js';
 
 const A = B.ASSEMBLEA;
 export const delibera = id => B.DELIBERE.find(d => d.id === id);
@@ -16,8 +16,9 @@ export const prezzoCorrompere = (g, x) => Math.max(A.corrompere.minimo, Math.cei
 
 export function convoca(g, id) {
   const d = delibera(id);
-  if (!d || g.assemblea || g.cantina || g.aperti.length < A.daCondomini || prossima(g) !== d || !condizione(g, d)) return false;
+  if (!d || occupato(g) || g.aperti.length < A.daCondomini || prossima(g) !== d || !condizione(g, d)) return false;
   if (!Object.entries(d.costo).every(([k, v]) => g.r[k] >= v)) return false;
+  sgombra(g);
   for (const [k, v] of Object.entries(d.costo)) g.r[k] -= v;
   g.convocazioni++;
   annota(g, 'prima.' + (id === 'demolizione' ? id : g.convocazioni), null, true); // la prima convocazione va sempre deserta
@@ -40,6 +41,13 @@ export function conta(a) {
   const valida = veri.length >= A.teste && valore >= A.soglia;
   const passa = valida && si > veri.length / 2 && favore >= a.soglia;
   return { teste: veri.length, si, favore: Math.round(favore), contro: Math.round(contro), valore: Math.round(valore), eccesso: Math.round(ecc), valida, passa, doppia: passa && ecc > 0 && contro >= A.respinta };
+}
+
+// Con i piani in più una delibera può uscire approvata e respinta insieme. Conta solo per quelle che hanno un effetto contrario:
+// quanto danno da approvate (pieno) e quanto resta se escono in tutti e due i modi (netto), in percentuale.
+export function rischioDoppia(g, id) {
+  const e = B.EFFETTI[id]; if (!e?.contro || !g.eccedenti) return null; const pc = x => Math.round((x - 1) * 100), [k] = Object.keys(e.contro);
+  return { m: g.eccedenti * B.SOPRALZO.millesimi / B.SOPRALZO.condomini, no: A.respinta, pieno: pc(e[k]), netto: pc(e[k] * e.contro[k]) };
 }
 
 const dice = (a, k, p) => { a.verbale.push(p ? { k, p } : { k }); };

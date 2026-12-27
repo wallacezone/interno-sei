@@ -65,6 +65,9 @@ footer { grid-area: piede; display: flex; gap: .5rem; } footer button { border: 
 .ordine { display: grid; gap: .5rem; } .ordine h2 { margin: 0; color: var(--tenue); font-weight: 400; font-size: 1rem; } .ordine h3 { font-size: 1.375rem; } .elenco { display: grid; gap: .5rem; max-width: 40rem; }
 .misura { margin-bottom: .5rem; } .misura p { display: flex; justify-content: space-between; gap: 1rem; } .misura span { font-variant-numeric: tabular-nums; } .misura:not(.basta) span { color: var(--rosso); }
 .barra { position: relative; height: .8rem; background: var(--foglio); border: 1px solid var(--linea); } .barra .si { position: absolute; left: 0; top: 0; height: 100%; background: var(--tenue); transition: width .3s; } .basta .si { background: var(--smalto); } .barra .soglia { position: absolute; top: -.25rem; height: calc(100% + .5rem); width: 3px; background: var(--inchiostro); }
+.adesso { border-left: 3px solid var(--smalto); padding-left: 1rem; display: grid; gap: .7rem; justify-items: start; } .adesso h2 { margin: 0; color: var(--tenue); font-weight: 400; font-size: 1rem; }
+.come { max-width: 40rem; } .come ol { margin: 0 0 .7rem; padding-left: 1.4rem; display: grid; gap: .5rem; } .come button { margin-top: .7rem; } .alza14 .voci + p { margin-top: .8rem; }
+.doppia { max-width: 40rem; margin: .8rem 0; padding: .1rem 0 .1rem .8rem; border-left: 2px solid var(--rosso); } .doppia p + p { margin-top: .4rem; }
 .fila button { display: grid; } .voto { position: sticky; top: 0; z-index: 1; background: var(--muro); padding: .5rem 0; }
 .vista section:not([class]) > p + p { margin-top: .3rem; } .vista section:not([class]) > p + button, .vista section:not([class]) > p + .voci { margin-top: .7rem; } #finestra-titolo:focus { outline: none; }
 .presenti .si b { color: var(--smalto); } .presenti .no b { color: var(--rosso); }
@@ -90,6 +93,7 @@ textarea { width: 100%; font: .875rem/1.4 ui-monospace, Menlo, monospace; color:
   .risorse dl { display: grid; grid-template-columns: 1.3fr 1fr 1.1fr 1fr; gap: .3rem .4rem; white-space: nowrap; } .risorse dl > div { display: block; border: 0; padding: 0; line-height: 1.25; font-size: .8125rem; } .risorse dd { text-align: left; } .risorse dd span, .ritmo { font-size: .75rem; }
   /* in seduta contano tre risorse e la barra del voto; in cantina solo la mappa e le frecce */
   .in-seduta .risorse div:not([data-risorsa="pettegolezzi"], [data-risorsa="verbali"], [data-risorsa="quote"]) { display: none; } .in-seduta .voto { position: sticky; top: calc(var(--testi) + 3.8rem); z-index: 1; background: var(--muro); margin: 0 -1rem; padding: .5rem 1rem; border-bottom: 1px solid var(--linea); }
+  .in-seduta .voto:has(.contro) .barra { display: none; } .in-seduta .voto:has(.contro) .misura { margin-bottom: .1rem; } /* tre misure: bastano i numeri */
   .in-cantina .risorse, .in-cantina .registro, .in-cantina .sintesi, .in-cantina h1 { display: none; } .in-cantina .sotto { gap: .4rem; }
   /* le battute stanno in alto, dov'erano al buio, e restano in vista. Finché il palazzo è vuoto hanno lo stesso spazio di prima.
      Scorrendo si stringono, e il margine compensa: il resto della pagina non si sposta. */

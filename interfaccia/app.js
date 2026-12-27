@@ -114,7 +114,7 @@ function Scala(D) {
     h('section', { key: 'lav' }, h('h2', null, t('ui.lavori')), h('ul', { class: 'voci' }, strutture.map(k => {
       const n = E.quanti(g, k), fine = n >= (B.STRUTTURE[k].max ?? Infinity) || (k === 'interno' && g.aperti.length >= B.APERTURE.length); if (fine && k === 'interno') return null;
       const permesso = k !== 'sopralzo' || Z.permessoSopralzo(g);
-      return Voce(k, t(`strutture.${k}.nome`), t(`strutture.${k}.desc`), fine ? null : Z.costoStruttura(g, k), () => fai(Z.costruisci, k), D, !fine && permesso, k === 'interno' ? null : n, fine ? t('ui.completo') : permesso ? null : t('ui.serve14'));
+      return Voce(k, t(`strutture.${k}.nome`), k === 'sopralzo' && fine ? t('ui.pianiFiniti') : t(`strutture.${k}.desc`, k === 'sopralzo' ? { piano: t('ui.piani.' + n) } : undefined), fine ? null : Z.costoStruttura(g, k), () => fai(Z.costruisci, k), D, !fine && permesso, k === 'interno' ? null : n, fine ? t('ui.completo') : permesso ? null : t('ui.serve14'));
     }), u && g.aperti.length >= 6 && Voce('indaga', t('ui.fascicolo'), t('ui.fascicoloDesc', { u }), Z.costoFascicolo(g), () => fai(Z.indaga), D))),
   ];
 }
@@ -139,42 +139,54 @@ function Interni() {
         u === 6 ? g.usati.includes('eventi.respinta.1') && Se(u, 'eventi.respinta.1') : Se(u, u === 5 ? 'apertura.aderito' : 'porte.' + u),
         u !== 6 && (g.noti.includes(u) ? Se(u, 'debolezze.' + u) : h('p', { class: 'nota' }, t('ui.deboleIgnoto'))),
         dati.length > 0 && h('p', { class: 'nota' }, dati.join(' ')));
-    }))),
+    }), Array.from({ length: g.eccedenti }, (_, i) => { const u = B.SOPRALZO.primo + i; // chi abita nei piani in più
+      return h('li', { key: u, 'data-interno': u }, h('h3', null, h('span', { class: 'numero' }, t('ui.interno', { n: u })), ' ', h('span', { class: 'nome' }, grezzo('condomini.' + u))), Se(u, 'porte.' + u),
+        h('p', { class: 'nota' }, t('ui.pianoSuo', { piano: t('ui.piani.' + Math.floor(i / B.SOPRALZO.condomini)), m: B.SOPRALZO.millesimi / B.SOPRALZO.condomini }))); }))),
   h('section', { key: 'altri' }, h('h2', null, t('ui.senzaInterno')), h('ul', { class: 'interni' }, Object.entries(PERSONAGGI).filter(([, frasi]) => frasi.some(letta)).map(([id, frasi]) =>
     h('li', { key: id, 'data-personaggio': id }, h('h3', null, h('span', { class: 'numero' }, t(`personaggi.${id}.dove`)), ' ', h('span', { class: 'nome' }, t(`personaggi.${id}.nome`))), Lette(id, frasi)))))];
 }
 const senzaNumero = (testo, u) => { const n = t('ui.interno', { n: u }) + '. '; return testo.startsWith(n) ? testo.slice(n.length) : testo; }; // il numero è già nel titolo
 
+const vai = s => { scheda = s; viste.add(s); disegna(); scrollTo(0, 0); };
+// Un pulsante che adesso non può funzionare lo dice, e porta dove c'è qualcosa da finire.
+const Occupato = () => { const o = E.occupato(g); return o && h('div', { key: 'occ' }, h('p', null, t('ui.occupato.' + o)), Bottone(t('ui.occupatoVai.' + o), () => vai(o), true, { 'data-azione': 'vaiOccupato' })); };
+
 /* ---------- assemblea ---------- */
+// Approvata e respinta insieme: non si può immaginare, quindi si spiega prima di convocare, durante il voto e dopo.
+function Doppia(id, breve = false) {
+  const r = S.rischioDoppia(g, id); if (!r) return null; const p = { ...r, contro: t(`delibere.${id}.contro`).replace(/\.$/, '').replace(/^./, x => x.toLowerCase()) };
+  return h('div', { key: 'doppia', class: 'doppia', 'data-doppia': id }, h('p', null, h('b', null, t('ui.doppia.titolo')), ' ', t(breve ? 'ui.doppia.breve' : 'ui.doppia.perche', p)), !breve && h('p', null, t('ui.doppia.costa', p)), h('p', null, t('ui.doppia.evita', p)));
+}
 function Assemblea(D) {
   const a = g.assemblea; if (a) return Seduta(a, D);
   const d = S.prossima(g);
   let corpo;
   if (g.aperti.length < B.ASSEMBLEA.daCondomini) corpo = h('p', null, t('ui.servono', { n: B.ASSEMBLEA.daCondomini }));
   else if (!d) corpo = h('p', null, t('ui.nienteAltro'));
-  else { const ok = S.condizione(g, d), [k, v] = d.dopo || []; corpo = [h('h3', null, t(`delibere.${d.id}.nome`)), ok && d.dopo && h('p', null, t(`delibere.${d.id}.perche`)), h('p', null, h('b', null, t('ui.effetto') + ': '), t(`delibere.${d.id}.desc`)), h('p', { class: 'nota' }, t('ui.servonoVoti', { soglia: d.soglia || B.ASSEMBLEA.soglia })), d.soglia && h('p', { class: 'nota' }, t('ui.grave', { soglia: d.soglia, solita: B.ASSEMBLEA.soglia })),
-    ok ? [h('p', { class: 'nota' }, t('ui.prezzoParola', { n: num(d.parola) }) + ' ' + t('ui.costoSedia')), h('ul', { class: 'voci' }, Voce('convoca', t('ui.convoca'), '', d.costo, () => fai(S.convoca, d.id), D))] : h('p', { class: 'attesa' }, t('ui.dopo.' + k, { v, ora: k === 'sopralzi' ? E.quanti(g, 'sopralzo') : g[k] }))]; }
+  else { const ok = S.condizione(g, d), [k, v] = d.dopo || []; corpo = [h('h3', null, t(`delibere.${d.id}.nome`)), ok && d.dopo && h('p', null, t(`delibere.${d.id}.perche`)), h('p', null, h('b', null, t('ui.effetto') + ': '), t(`delibere.${d.id}.desc`)), h('p', { class: 'nota' }, t('ui.servonoVoti', { soglia: d.soglia || B.ASSEMBLEA.soglia })), d.soglia && h('p', { class: 'nota' }, t('ui.grave', { soglia: d.soglia, solita: B.ASSEMBLEA.soglia })), ok && Doppia(d.id),
+    ok ? [h('p', { class: 'nota' }, t('ui.prezzoParola', { n: num(d.parola) }) + ' ' + t('ui.costoSedia')), h('ul', { class: 'voci' }, Voce('convoca', t('ui.convoca'), '', d.costo, () => fai(S.convoca, d.id), D, !E.occupato(g))), Occupato()] : h('p', { class: 'attesa' }, t('ui.dopo.' + k, { v, ora: k === 'sopralzi' ? E.quanti(g, 'sopralzo') : g[k] })), !ok && k === 'piani14' && Bottone(t('ui.vai14'), () => vai('civico14'), true, { 'data-azione': 'vaiCivico14' })]; }
   return [h('section', { key: 'ordine', class: 'ordine' }, h('h2', null, t('ui.ordine')), corpo),
-    g.delibere.length > 0 && h('section', { key: 'approvate' }, h('h2', null, t('ui.approvate')), h('ul', { class: 'elenco' }, g.delibere.map(id => h('li', { key: id }, h('b', null, t(`delibere.${id}.nome`)), ' ', t(`delibere.${id}.desc`), g.doppie.includes(id) && esiste(`delibere.${id}.contro`) ? ' ' + t(`delibere.${id}.contro`) : ''))))];
+    g.delibere.length > 0 && h('section', { key: 'approvate' }, h('h2', null, t('ui.approvate')), h('ul', { class: 'elenco' }, g.delibere.map(id => h('li', { key: id }, h('b', null, t(`delibere.${id}.nome`)), ' ', t(`delibere.${id}.desc`), g.doppie.includes(id) && esiste(`delibere.${id}.contro`) ? ` ${t('ui.doppia.elenco')} ${t(`delibere.${id}.contro`)}` : ''))))];
 }
 const mancava = (e, a) => e.tipo === 'deserta' ? '' : e.si <= e.teste / 2 ? t('ui.mancaTeste', { si: e.si, teste: e.teste }) : e.favore < a.soglia ? t('ui.mancaSoglia', { soglia: a.soglia }) : '';
 // Le due condizioni per approvare, una barra ciascuna: la tacca è quanto serve.
-function Misura(nome, ora, serve, tutto) {
-  const ok = ora >= serve, quanto = t('ui.misura', { ora: num(ora), serve: num(serve) });
-  return h('div', { class: 'misura' + (ok ? ' basta' : '') }, h('p', null, h('b', null, nome), h('span', null, quanto)), h('div', { class: 'barra', 'aria-hidden': 'true' }, h('i', { class: 'si', style: `width:${Math.min(100, ora / tutto * 100)}%` }), h('i', { class: 'soglia', style: `left:${Math.min(99.5, serve / tutto * 100)}%` })));
+function Misura(nome, ora, serve, tutto, sotto = false) { // sotto: la tacca non va raggiunta
+  const ok = sotto ? ora < serve : ora >= serve, quanto = t(sotto ? 'ui.doppia.conto' : 'ui.misura', { ora: num(ora), serve: num(serve) });
+  return h('div', { class: 'misura' + (ok ? ' basta' : '') + (sotto ? ' contro' : '') }, h('p', null, h('b', null, nome), h('span', null, quanto)), h('div', { class: 'barra', 'aria-hidden': 'true' }, h('i', { class: 'si', style: `width:${Math.min(100, ora / tutto * 100)}%` }), h('i', { class: 'soglia', style: `left:${Math.min(99.5, serve / tutto * 100)}%` })));
 }
 function Seduta(a) {
-  const c = S.conta(a), p = S.prezzoConvincere(g);
+  const c = S.conta(a), p = S.prezzoConvincere(g), rischio = S.rischioDoppia(g, a.id);
   const testa = h('header', { key: 'testa' }, h('h2', null, t(`delibere.${a.id}.nome`)), h('p', { class: 'nota' }, t(g.convocazioni === 1 ? 'assemblea.apre' : 'assemblea.apre2')));
   if (a.esito) { const e = a.esito, id = a.id, passata = ['approvata', 'doppia', 'vizio'].includes(e.tipo); return [testa, h('section', { key: 'esito', class: 'esito ' + e.tipo }, h('p', { class: 'grande' }, t('assemblea.esiti.' + e.tipo)), h('p', null, t('ui.esitoVoto', { favore: num(e.favore), contro: num(e.contro) })), !passata && mancava(e, a) && h('p', null, mancava(e, a)),
-    passata && h('p', null, h('b', null, t('ui.effetto') + ': '), t(`delibere.${id}.desc`)), e.tipo === 'doppia' && esiste(`delibere.${id}.contro`) && h('p', null, h('b', null, t('ui.controeffetto') + ': '), t(`delibere.${id}.contro`)),
+    passata && h('p', null, h('b', null, t('ui.effetto') + ': '), t(`delibere.${id}.desc`)), e.tipo === 'doppia' && esiste(`delibere.${id}.contro`) && h('p', null, h('b', null, t('ui.controeffetto') + ': '), t(`delibere.${id}.contro`)), e.tipo === 'doppia' && rischio && h('p', null, t('ui.doppia.esito', { ...rischio, contro: num(e.contro) })),
     Bottone(t('ui.chiudi'), () => { fai(S.chiudi); if (g.fase === 'collaudo') { collaudoRiga = 0; prossimaRiga = performance.now() + 900; } }, true, { 'data-azione': 'chiudi' }))]; }
   const veri = a.presenti.filter(x => !x.eccede), quotePossibili = (B.DELIBERE.find(d => d.id === a.id).costo.quote || 0) > 0;
   return [testa,
     g.convocazioni <= 3 && h('p', { key: 'regola', class: 'nota' }, t('ui.servonoVoti', { soglia: a.soglia })),
-    h('section', { key: 'conto', class: 'voto' }, Misura(t('ui.misuraMillesimi'), c.favore, a.soglia, Math.max(c.valore, a.soglia * 1.15)), Misura(t('ui.misuraTeste'), c.si, Math.floor(c.teste / 2) + 1, c.teste),
-      h('p', { class: 'verdetto' }, t('ui.verdetto.' + (!c.valida ? 'deserta' : a.id === 'demolizione' ? 'doppia' : c.passa ? 'passa' : 'respinta'), { teste: B.ASSEMBLEA.teste, soglia: B.ASSEMBLEA.soglia }))),
-    h('div', { key: 'voti', class: 'fila' }, Bottone(t('ui.vota'), () => fai(S.vota), true, { 'data-azione': 'vota', class: c.passa || (a.id === 'demolizione' && c.valida) ? 'pronto' : null }), Bottone(t('ui.sfinisci'), () => fai(S.sfinisci), g.r.verbali >= B.ASSEMBLEA.sfinire, { 'data-azione': 'sfinisci' }, h('span', { class: 'desc' }, t('ui.sfinisciDesc', { n: B.ASSEMBLEA.noia })), h('span', { class: 'costo' }, B.ASSEMBLEA.sfinire + ' ' + t('risorse.verbali')))),
+    h('section', { key: 'conto', class: 'voto' }, Misura(t('ui.misuraMillesimi'), c.favore, a.soglia, Math.max(c.valore, a.soglia * 1.15)), Misura(t('ui.misuraTeste'), c.si, Math.floor(c.teste / 2) + 1, c.teste), rischio && Misura(t('ui.doppia.misura'), c.contro, rischio.no, Math.max(c.valore, rischio.no * 1.15), true),
+      h('p', { class: 'verdetto' }, rischio && c.doppia ? t('ui.doppia.verdetto', rischio) : t('ui.verdetto.' + (!c.valida ? 'deserta' : a.id === 'demolizione' ? 'doppia' : c.passa ? 'passa' : 'respinta'), { teste: B.ASSEMBLEA.teste, soglia: B.ASSEMBLEA.soglia }))),
+    h('div', { key: 'voti', class: 'fila' }, Bottone(t('ui.vota'), () => fai(S.vota), true, { 'data-azione': 'vota', class: (c.passa && !(rischio && c.doppia)) || (a.id === 'demolizione' && c.valida) ? 'pronto' : null }), Bottone(t('ui.sfinisci'), () => fai(S.sfinisci), g.r.verbali >= B.ASSEMBLEA.sfinire, { 'data-azione': 'sfinisci' }, h('span', { class: 'desc' }, t('ui.sfinisciDesc', { n: B.ASSEMBLEA.noia })), h('span', { class: 'costo' }, B.ASSEMBLEA.sfinire + ' ' + t('risorse.verbali')))),
+    Doppia(a.id, true),
     h('section', { key: 'pres' }, h('h3', null, t('ui.presenti')), quotePossibili && h('p', { class: 'nota' }, t('ui.corrompiNota')), h('ul', { class: 'presenti' }, veri.map(x => { const nome = grezzo('condomini.' + x.u), prezzo = S.prezzoCorrompere(g, x);
       return h('li', { key: x.u, class: x.s > 0 ? 'si' : x.s < 0 ? 'no' : 'boh', 'data-unita': x.u }, h('span', { class: 'chi' }, h('b', null, nome), h('span', { class: 'desc' }, `${t('ui.vale', { u: x.u, m: x.m })}, ${t('ui.opinione.' + x.s, { u: x.u })}${x.p < 50 ? `, ${t('ui.pazienza')} ${x.p}` : ''}${x.noto && x.s <= 0 ? ', ' + t('ui.noto') : ''}`)),
         x.s <= 0 && x.u !== 6 && h('span', { class: 'fila' }, Bottone(x.sentito ? t('ui.sentito', { u: x.u }) : t('ui.convinci'), () => fai(S.convinci, x.u), !x.sentito && g.r.pettegolezzi >= p, { 'data-azione': 'convinci', 'aria-label': `${t('ui.convinci')} ${nome}, ${p} ${t('risorse.pettegolezzi')}` }, !x.sentito && h('span', { class: 'desc' }, t(S.dopoConvinto(x) > 0 ? 'ui.diventa' : 'ui.diventaPoco', { u: x.u, come: t('ui.opinione.' + S.dopoConvinto(x), { u: x.u }) })), !x.sentito && h('span', { class: 'costo' }, num(p) + ' ' + t('risorse.pettegolezzi'))),
@@ -187,7 +199,7 @@ function Direzione(i) { if (!i) return null; const p = []; if (i.y) p.push(t('ui
 function Cantine(D) {
   const c = g.cantina, dove = Direzione(C.indizio(g));
   if (!c) { const n = Math.min(C.borsa(g), Math.floor(g.r.moccoli)); return [h('section', { key: 'su' }, h('h2', null, t('ui.schede.cantine')), h('p', null, t('cantina.ingresso')), h('p', { class: 'nota' }, t('ui.regolaCantina', { n: B.CANTINA.passi })), h('p', { class: 'nota' }, dove || t('cantina.finiti')),
-    Bottone(t('ui.scendi', { n: Math.max(6, n) }), () => { fai(C.scendi); }, n >= 6, { 'data-azione': 'scendi', class: 'pronto' }), h('p', { class: 'nota' }, t(C.borsa(g) < B.CANTINA.maxBorsa ? 'ui.tasche' : 'ui.taschePiene', { n: C.borsa(g), poi: C.borsa({ discese: g.discese + 1 }) })), n < 6 && h('p', { class: 'nota' }, t('ui.servonoMoccoli'))),
+    Bottone(t('ui.scendi', { n: Math.max(6, n) }), () => { fai(C.scendi); }, n >= 6 && !E.occupato(g), { 'data-azione': 'scendi', class: 'pronto' }), Occupato(), h('p', { class: 'nota' }, t(C.borsa(g) < B.CANTINA.maxBorsa ? 'ui.tasche' : 'ui.taschePiene', { n: C.borsa(g), poi: C.borsa({ discese: g.discese + 1 }) })), n < 6 && h('p', { class: 'nota' }, t('ui.servonoMoccoli'))),
     g.reperti > 0 && h('p', { key: 'rep' }, t('ui.trovati', { cosa: Array.from({ length: g.reperti }, (_, i) => t('repertiBrevi.' + (i + 1))).join(', ') }))]; }
   if (c.esito) return h('section', { key: 'esito', class: 'esito' }, h('p', { class: 'grande' }, t('cantina.' + c.esito)), c.esito === 'salvo' && h('p', null, t('ui.portati', { n: num(c.sacco) })), Bottone(t('ui.torna'), () => fai(C.lascia), true, { 'data-azione': 'torna' }));
   const righeMappa = [], y0 = Math.max(0, Math.min(B.CANTINA.fondo - 15, c.y - 7));
@@ -202,13 +214,25 @@ function Cantine(D) {
 function risali() { if (risale) return; risale = setInterval(() => { if (!g.cantina || g.cantina.esito) { clearInterval(risale); risale = null; return disegna(); } fai(C.risali); }, 70); }
 
 /* ---------- civico 14 ---------- */
+let come14 = null; // aperta o chiusa a mano: finché non c'è il primo sopralzo la spiegazione resta aperta
+// La prossima mossa per salire di un piano: far alzare il 14, votare, costruire.
+function Adesso14() {
+  const nostri = E.quanti(g, 'sopralzo'), d = S.prossima(g);
+  if (nostri >= B.STRUTTURE.sopralzo.max) return ['fine', 'assemblea'];
+  if (Z.permessoSopralzo(g)) return g.delibere.includes('sopraelevazione') ? ['costruisci', 'scala'] : d?.id === 'sopraelevazione' ? ['voto', 'assemblea'] : ['altro', 'assemblea'];
+  return [g.cantiere ? 'cantiere' : g.invidia * 2 >= B.CIVICO14.invidia ? 'manca' : 'provoca'];
+}
 function Civico(D) {
-  const fermi = g.piani14 >= B.STRUTTURE.sopralzo.max && !g.cantiere, p = Z.provocabile(g);
-  return h('section', { key: '14' }, h('h2', null, t('ui.schede.civico14')), h('p', { class: 'grande' }, t('ui.altezza', { noi: 5 + E.quanti(g, 'sopralzo'), loro: 5 + g.piani14 })),
-    h('p', { class: 'nota' }, g.cantiere ? t('ui.cantiere', { tempo: tempo(g.cantiere) }) : fermi ? t('ui.alMassimo') : t('ui.invidia', { n: g.invidia, tot: B.CIVICO14.invidia })),
-    h('ul', { class: 'voci' }, g.cantiere ? Voce('aiuta', t('ui.aiuta'), t('ui.aiutaDesc'), Z.costo(B.CIVICO14.aiuto, 0), () => fai(Z.aiuta), D) : null,
+  const fermi = g.piani14 >= B.STRUTTURE.sopralzo.max && !g.cantiere, p = Z.provocabile(g), nostri = E.quanti(g, 'sopralzo'), spiega = come14 ?? nostri === 0, [ora, dove] = Adesso14(), d = S.prossima(g);
+  return [
+    h('section', { key: 'ora14', class: 'adesso' }, h('h2', null, t('ui.viaAdesso')), h('p', { class: 'grande' }, t('ui.ora14.' + ora, { tempo: tempo(g.cantiere), nome: d ? t(`delibere.${d.id}.nome`) : '' })), h('p', { class: 'nota' }, t('ui.altezza', { noi: 5 + nostri, loro: 5 + g.piani14 })),
+      g.cantiere > 0 && ora !== 'cantiere' && h('p', { key: 'c', class: 'nota' }, t('ui.ora14.cantiere', { tempo: tempo(g.cantiere) })), dove && Bottone(t(dove === 'scala' ? 'ui.vaiScala' : 'ui.viaVai'), () => vai(dove), true, { 'data-azione': 'vai14', class: 'pronto' })),
+    h('section', { key: 'come14', class: 'come' }, h('h2', null, t('ui.come14')), spiega && h('ol', null, grezzo('ui.passi14').map((x, i) => h('li', { key: i }, x))), spiega && h('p', { class: 'nota' }, t('ui.perche14')), Bottone(t(spiega ? 'ui.viaNascondi' : 'ui.viaMostra'), () => { come14 = !spiega; disegna(); }, true, { 'data-azione': 'come14', 'aria-expanded': String(spiega) })),
+    !fermi && h('section', { key: 'alza14', class: 'alza14' }, h('h2', null, t(g.cantiere ? 'ui.mentre14' : 'ui.alza14')), h('ul', { class: 'voci' }, g.cantiere ? Voce('aiuta', t('ui.aiuta'), t('ui.aiutaDesc'), Z.costo(B.CIVICO14.aiuto, 0), () => fai(Z.aiuta), D) : null,
       p && Voce('dispetto', t('ui.dispetto'), t('ui.dispettoDesc'), Z.costoDispetto(g), () => fai(Z.dispetto), D, true, g.dispetti), p && Voce('trattato', t('ui.trattato'), t('ui.trattatoDesc'), Z.costoTrattato(g), () => fai(Z.trattato), D, true, g.trattati),
-      !fermi && !g.spiato && Voce('spia', t('ui.spia'), t('ui.spiaDesc'), Z.costoSpia(g), () => fai(Z.spia), D), Voce('baratta', t('ui.baratta'), t('ui.barattaDesc', { n: num(Z.premioBaratto(g)) }), Z.costoBaratto(g), () => fai(Z.baratta), D)));
+      !g.spiato && Voce('spia', t('ui.spia'), t('ui.spiaDesc'), Z.costoSpia(g), () => fai(Z.spia), D)), D.f.cianfrusaglie <= 0 && g.r.cianfrusaglie < (g.cantiere ? B.CIVICO14.aiuto.base : Z.costoDispetto(g)).cianfrusaglie && h('p', { key: 'q' }, t('ui.roba14')), g.spiato && h('p', { key: 's', class: 'nota' }, t('ui.spiato14')), p && h('p', { key: 'r', class: 'nota' }, t('ui.conto14'))),
+    h('section', { key: 'affari14' }, h('h2', null, t('ui.affari14')), h('ul', { class: 'voci' }, Voce('baratta', t('ui.baratta'), t('ui.barattaDesc', { n: num(Z.premioBaratto(g)) }), Z.costoBaratto(g), () => fai(Z.baratta), D))),
+  ];
 }
 
 /* ---------- abusi ---------- */

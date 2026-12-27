@@ -67,7 +67,7 @@ export function costruisci(g, k) {
   if (k === 'interno' && g.aperti.length >= B.APERTURE.length) return false;
   paga(g, c); g.s[k] = quanti(g, k) + 1;
   if (k === 'interno') { const u = B.APERTURE.find(x => !g.aperti.includes(x)); g.aperti.push(u); annota(g, 'porte.' + u, null, true); }
-  else if (k === 'sopralzo') { g.eccedenti += B.SOPRALZO.condomini; g.millesimi += B.SOPRALZO.millesimi; annota(g, 'sopralzi.' + quanti(g, k), null, true); }
+  else if (k === 'sopralzo') { g.eccedenti += B.SOPRALZO.condomini; g.millesimi += B.SOPRALZO.millesimi; annota(g, 'sopralzi.' + quanti(g, k), null, true); annota(g, 'nuovi.' + quanti(g, k), null, true); }
   else annota(g, 'strutture.' + k + '.testi.' + quanti(g, k), null, true);
   return true;
 }

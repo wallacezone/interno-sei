@@ -87,7 +87,19 @@
   "17": "la signora Pellegrinelli",
   "18": "gli studenti",
   "19": "il ragionier Bonfanti",
-  "20": "la famiglia Altieri"
+  "20": "la famiglia Altieri",
+  "21": "il signor Settimi",
+  "22": "la signora Corbetta",
+  "23": "i gemelli Rota",
+  "24": "il signor Quaglia",
+  "25": "la maestra Ronchi",
+  "26": "il signor Sala",
+  "27": "la signora Bellini",
+  "28": "l'avvocato Testa",
+  "29": "il signor Pozzi",
+  "30": "la signora Nevi",
+  "31": "il signor Basso",
+  "32": "l'antennista"
  },
  "diCondomini": {
   "1": "di Attilio",
@@ -108,7 +120,19 @@
   "17": "della signora Pellegrinelli",
   "18": "degli studenti",
   "19": "del ragionier Bonfanti",
-  "20": "della famiglia Altieri"
+  "20": "della famiglia Altieri",
+  "21": "del signor Settimi",
+  "22": "della signora Corbetta",
+  "23": "dei gemelli Rota",
+  "24": "del signor Quaglia",
+  "25": "della maestra Ronchi",
+  "26": "del signor Sala",
+  "27": "della signora Bellini",
+  "28": "dell'avvocato Testa",
+  "29": "del signor Pozzi",
+  "30": "della signora Nevi",
+  "31": "del signor Basso",
+  "32": "dell'antennista"
  },
  "accordo": {
   "3": "fs",
@@ -118,7 +142,12 @@
   "14": "mp",
   "17": "fs",
   "18": "mp",
-  "20": "fs"
+  "20": "fs",
+  "22": "fs",
+  "23": "mp",
+  "25": "fs",
+  "27": "fs",
+  "30": "fs"
  },
  "porte": {
   "1": "Interno 1. Attilio crede di essere sul tram. Ti mostra il biglietto. È valido.",
@@ -137,7 +166,19 @@
   "17": "Interno 17. La signora Pellegrinelli dice di essere appena rientrata. Nessuno la vede uscire dal 2011.",
   "18": "Interno 18. Studenti. Dicono di essere in tre. Rispondono in sette.",
   "19": "Interno 19. Il ragionier Bonfanti ha contato i gradini. Il numero non gli è piaciuto e li ha ricontati.",
-  "20": "Interno 20. La famiglia Altieri ha sentito dei rumori di sotto ed è offesa. Non era stata invitata."
+  "20": "Interno 20. La famiglia Altieri ha sentito dei rumori di sotto ed è offesa. Non era stata invitata.",
+  "21": "Interno 21. Il signor Settimi abita al sesto piano. Ha già chiesto di alzarsi di uno.",
+  "22": "Interno 22. La signora Corbetta ha comprato l'ultimo piano per non avere nessuno sopra la testa. Nessuno ha il coraggio di parlarle del settimo.",
+  "23": "Interno 23. I gemelli Rota hanno un voto solo. Uno vota sì, l'altro no. Vengono contati tutti e due.",
+  "24": "Interno 24. Il signor Quaglia risponde sempre sì e no. Gli hanno chiesto se voleva un caffè. Ne ha bevuto metà.",
+  "25": "Interno 25. La maestra Ronchi dà i voti ai vicini. Il signor Ferro è stato rimandato. Si è opposto.",
+  "26": "Interno 26. Il signor Sala ha preso la casa guardando le foto. Le foto erano della cucina della signora Tagliavini. Cena da lei.",
+  "27": "Interno 27. La signora Bellini soffre di vertigini e scende le scale bendata. Attilio le tiene la mano e annuncia le fermate.",
+  "28": "Interno 28. L'avvocato Testa ha fatto causa al condominio. Essendo un condomino, si difende da solo. Per ora è in vantaggio.",
+  "29": "Interno 29. Il signor Pozzi ha portato un pianoforte all'ottavo piano, a piedi. Non sa suonare. Voleva vedere se ci passava.",
+  "30": "Interno 30. La signora Nevi stende i panni al nono piano. Quando c'è vento li va a ritirare al civico 14.",
+  "31": "Interno 31. Il signor Basso scende nove piani per la posta e li risale. Oggi era per il signor Settimi.",
+  "32": "Interno 32. L'antennista era salito a sistemare l'antenna. Gli hanno costruito intorno il nono piano. Adesso paga le quote."
  },
  "debolezze": {
   "1": "Fascicolo Attilio. È sul tram dal 1994. Cerca il pulsante per prenotare la fermata. Finora ha suonato a tutto il quarto piano.",
@@ -300,8 +341,8 @@
    }
   },
   "sopralzo": {
-   "nome": "sopralzo",
-   "desc": "Un piano in più: 3 condomini, 51 millesimi."
+   "nome": "costruisci un piano in più",
+   "desc": "Il {piano} piano: 3 condomini, 51 millesimi. È già approvato, non si rivota."
   }
  },
  "sopralzi": {
@@ -357,7 +398,7 @@
   "sopraelevazione": {
    "nome": "Sopraelevazione",
    "perche": "Il 14 ha alzato un piano. Adesso ci guarda dall'alto.",
-   "desc": "Si potrà alzare un piano ogni volta che lo fa il 14.",
+   "desc": "Basta votarla una volta. Poi, ogni volta che il 14 alza un piano, possiamo costruirne uno anche noi, nella scheda Scala A.",
    "testo": "Sopraelevazione approvata per legittima difesa."
   },
   "spioncini": {
@@ -369,7 +410,7 @@
   },
   "fondo": {
    "nome": "Fondo speciale",
-   "perche": "Con il secondo sopralzo le quote avanzano. Bisogna trovare un posto dove non spenderle.",
+   "perche": "Con due piani in più le quote avanzano. Bisogna trovare un posto dove non spenderle.",
    "desc": "Quote +50%.",
    "contro": "Quote -20%.",
    "testo": "Istituito un fondo speciale. Non si sa per cosa. Per questo è speciale."
@@ -681,7 +722,7 @@
   "registro": "Registro",
   "interno": "Interno {n}",
   "interniQuanti": "{n:Ti ha aperto|Ti hanno aperto} {n} {n:interno|interni}.",
-  "interniSopra": "Nei piani nuovi {n:abita|abitano} {n} {n:condomino|condomini}.",
+  "interniSopra": "Nei piani nuovi {n:abita|abitano} {n} {n:condomino|condomini}. Sono in fondo, dall'interno 21.",
   "sconosciuto": "inquilino sconosciuto",
   "tu": "tu",
   "tuoRuolo": "Convochi, sposti le sedie e non puoi votare. Presiede Bruno.",
@@ -739,7 +780,7 @@
     "cassetta": "installare cassette delle quote",
     "portaombrelli": "comprare portaombrelli",
     "ascensore": "l'ascensore, che resta fuori servizio",
-    "sopralzo": "costruire sopralzi",
+    "sopralzo": "costruire piani in più",
     "verbalizzante": "fare verbali, con i verbalizzanti",
     "moccolaio": "fare moccoli, con i moccolai",
     "cantiniere": "mandare i cantinieri in cantina",
@@ -767,7 +808,7 @@
   "completo": "completo",
   "tra": "tra {tempo}",
   "spazio": "serve più spazio: {risorsa}",
-  "serve14": "Prima deve alzarsi il 14.",
+  "serve14": "Prima deve alzarsi il 14: servono due dispetti o un trattato, nella scheda Civico 14.",
   "ordine": "All'ordine del giorno",
   "convoca": "convoca l'assemblea",
   "costoSedia": "Se viene respinta si recupera metà dei costi.",
@@ -775,7 +816,7 @@
   "dopo": {
    "reperti": "Prima bisogna scendere in cantina e trovare qualcosa: {ora} su {v}.",
    "piani14": "L'assemblea non vuole un piano in più. Lo vorrà quando lo avrà il 14.",
-   "sopralzi": "Prima {v:serve|servono} {v} {v:sopralzo|sopralzi}. {ora:Ce n'è|Ce ne sono} {ora}."
+   "sopralzi": "Prima {v:serve|servono} {v} {v:piano|piani} in più. {ora:Ce n'è|Ce ne sono} {ora}."
   },
   "approvate": "Delibere approvate",
   "nienteAltro": "Nessun punto all'ordine del giorno. L'assemblea si riunisce lo stesso.",
@@ -803,7 +844,7 @@
    "-2": "molto {contrario|contraria|contrari|contrarie}",
    "-1": "{contrario|contraria|contrari|contrarie}"
   },
-  "eccedenti": "Millesimi in eccesso: votano sì e no",
+  "eccedenti": "Millesimi di troppo, quelli dei piani nuovi: contano sia a favore sia contro",
   "convinci": "convinci",
   "diventa": "{diventa|diventano} {come}",
   "diventaPoco": "{diventa|diventano} {come}, non basta",
@@ -846,13 +887,10 @@
   "est": "destra",
   "ovest": "sinistra",
   "altezza": "Noi {noi} piani. Loro {loro}.",
-  "cantiere": "Il 14 sta costruendo. Finisce tra {tempo}.",
-  "invidia": "Invidia del 14: {n} su {tot}.",
-  "alMassimo": "Il 14 ha raggiunto l'altezza massima consentita dal buon gusto.",
   "dispetto": "fai un dispetto",
-  "dispettoDesc": "Ogni due dispetti il 14 alza un piano.",
+  "dispettoDesc": "Ne servono due per far alzare un piano al 14.",
   "trattato": "proponi un trattato",
-  "trattatoDesc": "Alzano un piano per reciprocità. Un trattato vale due dispetti.",
+  "trattatoDesc": "Ne basta uno per far alzare un piano al 14.",
   "spia": "spia dalla finestra",
   "spiaDesc": "Il prossimo dispetto costa il 30% in meno.",
   "aiuta": "aiuta il cantiere, di nascosto",
@@ -905,6 +943,68 @@
   "condomino": "condomino",
   "mancaTeste": "A favore {si} {si:presente|presenti} su {teste}. Ne serviva più della metà.",
   "mancaSoglia": "Non sono bastati: per questa delibera servivano {soglia} millesimi.",
-  "doveBrowser": "La partita è salvata solo in questo browser."
+  "doveBrowser": "La partita è salvata solo in questo browser.",
+  "viaAdesso": "Adesso",
+  "viaMostra": "come funziona",
+  "viaNascondi": "ho capito",
+  "viaVai": "vai all'assemblea",
+  "ora14": {
+   "provoca": "Fai alzare un piano al 14. Servono due dispetti o un trattato.",
+   "manca": "Il 14 sta per alzare un piano. Manca un dispetto, oppure un trattato.",
+   "cantiere": "Il 14 sta alzando un piano. Finisce tra {tempo}, anche a gioco chiuso.",
+   "altro": "Il 14 è più alto di noi. L'assemblea può votare un piano in più, ma prima ha un altro punto: {nome}.",
+   "voto": "Il 14 è più alto di noi. Adesso l'assemblea può votare il nostro primo piano in più.",
+   "costruisci": "Il 14 è più alto di noi. Adesso puoi costruire un piano in più, nella scheda Scala A. È già approvato, non si rivota.",
+   "fine": "Abbiamo quattro piani in più. Con il 14 non serve altro: il resto si decide in assemblea."
+  },
+  "come14": "A cosa serve il 14",
+  "passi14": [
+   "L'assemblea accetta un piano in più solo se il 14 ne ha già uno in più di noi. Quindi prima deve alzarsi il 14.",
+   "Per farlo alzare servono due dispetti o un trattato. Poi costruisce da solo, in 3 ore e mezza.",
+   "Quando è più alto tocca a noi: si costruisce un piano in più, nella scheda Scala A. L'assemblea lo vota solo la prima volta."
+  ],
+  "perche14": "Ogni piano in più porta 3 condomini e 51 millesimi. Ne servono quattro per arrivare all'ultimo punto all'ordine del giorno.",
+  "alza14": "Per farlo alzare",
+  "mentre14": "Mentre costruisce",
+  "conto14": "Il 14 tiene il conto. Con molti dispetti e pochi trattati, alla fine del ciclo resta un rancore in più.",
+  "spiato14": "Hai già spiato: il prossimo dispetto costa il 30% in meno.",
+  "affari14": "Per fare quote",
+  "vaiScala": "vai alla Scala A",
+  "vai14": "vai al civico 14",
+  "roba14": "Le cianfrusaglie si trovano in cantina: scendi e riporta su un sacco.",
+  "piani": [
+   "sesto",
+   "settimo",
+   "ottavo",
+   "nono"
+  ],
+  "pianiFiniti": "Quattro piani in più. Più su non si va.",
+  "pianoSuo": "Al {piano} piano, con {m} millesimi di troppo: a ogni voto contano {m} a favore e {m} contro.",
+  "doppia": {
+   "titolo": "Può uscire approvata e respinta insieme.",
+   "perche": "I condomini dei piani nuovi hanno {m} millesimi di troppo, che si contano sia a favore sia contro. Se la delibera passa, ma i millesimi contro arrivano a {no}, valgono tutti e due i risultati.",
+   "costa": "In quel caso si aggiunge l'effetto contrario ({contro}) e in tutto resta solo un +{netto}%.",
+   "evita": "Per approvarla e basta, tieni i millesimi contro sotto {no}: convinci i contrari, corrompili, oppure sfiniscili finché se ne vanno.",
+   "misura": "Millesimi contro",
+   "conto": "{ora}, da tenere sotto {serve}",
+   "verdetto": "Se si votasse ora: approvata e respinta insieme, +{netto}% invece di +{pieno}%.",
+   "esito": "È passata, ma i millesimi contro sono arrivati a {contro}. Da {no} in su una delibera è anche respinta, quindi valgono tutti e due gli effetti: in tutto resta un +{netto}%.",
+   "elenco": "È anche respinta, quindi vale pure l'effetto contrario:",
+   "breve": "Succede se passa con almeno {no} millesimi contro: si aggiunge l'effetto contrario ({contro}) e in tutto resta solo un +{netto}%."
+  },
+  "occupato": {
+   "assemblea": "C'è un'assemblea ancora aperta. Prima bisogna votare e chiuderla.",
+   "cantine": "Sei ancora in cantina. Prima bisogna risalire."
+  },
+  "occupatoVai": {
+   "assemblea": "vai all'assemblea",
+   "cantine": "vai in cantina"
+  }
+ },
+ "nuovi": {
+  "1": "Al sesto piano arrivano il signor Settimi, la signora Corbetta e i gemelli Rota.",
+  "2": "Al settimo piano arrivano il signor Quaglia, la maestra Ronchi e il signor Sala.",
+  "3": "All'ottavo piano arrivano la signora Bellini, l'avvocato Testa e il signor Pozzi.",
+  "4": "Al nono piano arrivano la signora Nevi, il signor Basso e l'antennista. L'antennista c'era già."
  }
 }
