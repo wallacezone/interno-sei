@@ -828,7 +828,6 @@
   "verdetto": {
    "passa": "Se si votasse ora: approvata.",
    "respinta": "Se si votasse ora: respinta.",
-   "doppia": "Se si votasse ora: approvata, tra le altre cose.",
    "deserta": "Se si votasse ora: non varrebbe. In sala servono almeno {teste} presenti e {soglia} millesimi."
   },
   "vale": "{vale|valgono} {m} millesimi",
@@ -999,6 +998,54 @@
   "occupatoVai": {
    "assemblea": "vai all'assemblea",
    "cantine": "vai in cantina"
+  },
+  "decisa": {
+   "titolo": "Questa finisce sempre approvata e respinta insieme.",
+   "perche": "Il palazzo dovrebbe valere mille millesimi e ne vale {tutto}. Con i conti così, metà risulta a favore e metà contro: {meta} e {meta}, comunque si voti.",
+   "cosa": "Non si può evitare e non hai sbagliato niente. Si va avanti lo stesso: il palazzo viene demolito e ricostruito. Non serve convincere, corrompere o sfinire nessuno.",
+   "conto": "{meta} su {tutto}",
+   "verdetto": "Se si votasse ora: approvata e respinta insieme. Anche più tardi.",
+   "esito": "Era inevitabile, con metà dei millesimi a favore e metà contro. Si va avanti lo stesso: il palazzo viene demolito e ricostruito."
+  },
+  "spiega": {
+   "come": "Come funziona",
+   "capito": "ho capito",
+   "rileggi": "perché c'è e come funziona",
+   "interni": {
+    "titolo": "I primi incarichi",
+    "storia": "Hai cambiato la lampadina, quindi l'amministratore sei tu. I primi condomini lo hanno saputo e aspettano istruzioni sul pianerottolo. Uno si è portato la sedia.",
+    "passi": [
+     "Chi non ha un incarico soffrigge. Con il soffritto convinci altri inquilini ad aprirti la porta.",
+     "Con + e − dai gli incarichi. Ogni mestiere produce una cosa diversa: toccala per sapere a cosa serve.",
+     "Nella scheda Interni trovi chi abita dove, e quello che hai scoperto di ognuno."
+    ],
+    "vai": "dai gli incarichi"
+   },
+   "assemblea": {
+    "titolo": "L'assemblea",
+    "storia": "Per riscuotere le quote bisogna votarle in assemblea. Non se ne tiene una dal 2009: l'avviso doveva appenderlo l'amministratore.",
+    "passi": [
+     "Per cominciare servono 9 condomini. I punti si votano uno alla volta, e ogni delibera approvata porta qualcosa di nuovo.",
+     "Ogni condomino pesa quanto i suoi millesimi. Servono abbastanza millesimi a favore e più di metà dei presenti.",
+     "Prima di mettere ai voti puoi convincere chi è contrario, con i pettegolezzi, oppure sfinire la sala leggendo un verbale."
+    ],
+    "vai": "vai all'assemblea"
+   },
+   "cantine": {
+    "titolo": "Le cantine",
+    "storia": "La cantina è di nuovo aperta. L'assemblea vuole sapere cosa c'è là sotto e ha deciso che deve andarci qualcuno. Poi si sono girati tutti verso di te.",
+    "passi": [
+     "Si scende con i moccoli, che fanno luce. Li preparano i moccolai: assegnane qualcuno nella scheda Scala A.",
+     "Risali prima che finiscano. Se resti al buio perdi le cianfrusaglie che hai raccolto.",
+     "Cerca anche gli oggetti smarriti: certi punti si possono votare solo dopo averli trovati."
+    ],
+    "vai": "vai alle cantine"
+   },
+   "civico14": {
+    "titolo": "Il civico 14",
+    "storia": "Dalla finestra trovata in cantina si vede il palazzo di fronte. È alto come il nostro, e ai condomini va bene così. Se fosse più alto, vorrebbero un piano in più anche loro.",
+    "vai": "vai al civico 14"
+   }
   }
  },
  "nuovi": {

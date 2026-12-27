@@ -50,6 +50,9 @@ export function rischioDoppia(g, id) {
   return { m: g.eccedenti * B.SOPRALZO.millesimi / B.SOPRALZO.condomini, no: A.respinta, pieno: pc(e[k]), netto: pc(e[k] * e.contro[k]) };
 }
 
+// La demolizione chiude il ciclo e non dipende da chi vota: se c'è il numero legale, metà a favore e metà contro.
+export const decisa = (g, id) => id === 'demolizione' ? { tutto: g.millesimi, meta: g.millesimi / 2 } : null;
+
 const dice = (a, k, p) => { a.verbale.push(p ? { k, p } : { k }); };
 
 // Chi perde un grado e non è più favorevole lo dice: altrimenti il conto cambia senza motivo apparente.
@@ -95,7 +98,7 @@ export function vota(g) {
   const a = g.assemblea; if (!a || a.esito) return false;
   const c = conta(a), d = delibera(a.id); let esito;
   if (!c.valida) esito = 'deserta';
-  else if (a.id === 'demolizione') { esito = 'doppia'; c.favore = c.contro = 602; }
+  else if (a.id === 'demolizione') { esito = 'doppia'; c.favore = c.contro = decisa(g, a.id).meta; }
   else if (c.passa) esito = c.doppia ? 'doppia' : 'approvata';
   else esito = 'respinta';
   if (esito === 'respinta' || esito === 'deserta') {

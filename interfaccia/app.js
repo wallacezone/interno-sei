@@ -163,33 +163,38 @@ function Assemblea(D) {
   let corpo;
   if (g.aperti.length < B.ASSEMBLEA.daCondomini) corpo = h('p', null, t('ui.servono', { n: B.ASSEMBLEA.daCondomini }));
   else if (!d) corpo = h('p', null, t('ui.nienteAltro'));
-  else { const ok = S.condizione(g, d), [k, v] = d.dopo || []; corpo = [h('h3', null, t(`delibere.${d.id}.nome`)), ok && d.dopo && h('p', null, t(`delibere.${d.id}.perche`)), h('p', null, h('b', null, t('ui.effetto') + ': '), t(`delibere.${d.id}.desc`)), h('p', { class: 'nota' }, t('ui.servonoVoti', { soglia: d.soglia || B.ASSEMBLEA.soglia })), d.soglia && h('p', { class: 'nota' }, t('ui.grave', { soglia: d.soglia, solita: B.ASSEMBLEA.soglia })), ok && Doppia(d.id),
-    ok ? [h('p', { class: 'nota' }, t('ui.prezzoParola', { n: num(d.parola) }) + ' ' + t('ui.costoSedia')), h('ul', { class: 'voci' }, Voce('convoca', t('ui.convoca'), '', d.costo, () => fai(S.convoca, d.id), D, !E.occupato(g))), Occupato()] : h('p', { class: 'attesa' }, t('ui.dopo.' + k, { v, ora: k === 'sopralzi' ? E.quanti(g, 'sopralzo') : g[k] })), !ok && k === 'piani14' && Bottone(t('ui.vai14'), () => vai('civico14'), true, { 'data-azione': 'vaiCivico14' })]; }
+  else { const ok = S.condizione(g, d), [k, v] = d.dopo || [], gia = S.decisa(g, d.id); corpo = [h('h3', null, t(`delibere.${d.id}.nome`)), ok && d.dopo && h('p', null, t(`delibere.${d.id}.perche`)), h('p', null, h('b', null, t('ui.effetto') + ': '), t(`delibere.${d.id}.desc`)), !(gia && ok) && h('p', { class: 'nota' }, t('ui.servonoVoti', { soglia: d.soglia || B.ASSEMBLEA.soglia })), d.soglia && !(gia && ok) && h('p', { class: 'nota' }, t('ui.grave', { soglia: d.soglia, solita: B.ASSEMBLEA.soglia })), ok && Doppia(d.id), ok && Decisa(d.id),
+    ok ? [!gia && h('p', { class: 'nota' }, t('ui.prezzoParola', { n: num(d.parola) }) + ' ' + t('ui.costoSedia')), h('ul', { class: 'voci' }, Voce('convoca', t('ui.convoca'), '', d.costo, () => fai(S.convoca, d.id), D, !E.occupato(g))), Occupato()] : h('p', { class: 'attesa' }, t('ui.dopo.' + k, { v, ora: k === 'sopralzi' ? E.quanti(g, 'sopralzo') : g[k] })), !ok && k === 'piani14' && Bottone(t('ui.vai14'), () => vai('civico14'), true, { 'data-azione': 'vaiCivico14' })]; }
   return [h('section', { key: 'ordine', class: 'ordine' }, h('h2', null, t('ui.ordine')), corpo),
     g.delibere.length > 0 && h('section', { key: 'approvate' }, h('h2', null, t('ui.approvate')), h('ul', { class: 'elenco' }, g.delibere.map(id => h('li', { key: id }, h('b', null, t(`delibere.${id}.nome`)), ' ', t(`delibere.${id}.desc`), g.doppie.includes(id) && esiste(`delibere.${id}.contro`) ? ` ${t('ui.doppia.elenco')} ${t(`delibere.${id}.contro`)}` : ''))))];
 }
 const mancava = (e, a) => e.tipo === 'deserta' ? '' : e.si <= e.teste / 2 ? t('ui.mancaTeste', { si: e.si, teste: e.teste }) : e.favore < a.soglia ? t('ui.mancaSoglia', { soglia: a.soglia }) : '';
 // Le due condizioni per approvare, una barra ciascuna: la tacca è quanto serve.
-function Misura(nome, ora, serve, tutto, sotto = false) { // sotto: la tacca non va raggiunta
-  const ok = sotto ? ora < serve : ora >= serve, quanto = t(sotto ? 'ui.doppia.conto' : 'ui.misura', { ora: num(ora), serve: num(serve) });
+// La demolizione esce sempre in tutti e due i modi: si dice, e si tolgono soglie e pulsanti che farebbero credere il contrario.
+function Decisa(id) {
+  const n = S.decisa(g, id); if (!n) return null; const p = { tutto: num(n.tutto), meta: num(n.meta) };
+  return h('div', { key: 'decisa', class: 'doppia', 'data-decisa': id }, h('p', null, h('b', null, t('ui.decisa.titolo')), ' ', t('ui.decisa.perche', p)), h('p', null, t('ui.decisa.cosa')));
+}
+function Misura(nome, ora, serve, tutto, sotto = false, testo = null) { // sotto: la tacca non va raggiunta
+  const ok = sotto ? ora < serve : ora >= serve, quanto = testo || t(sotto ? 'ui.doppia.conto' : 'ui.misura', { ora: num(ora), serve: num(serve) });
   return h('div', { class: 'misura' + (ok ? ' basta' : '') + (sotto ? ' contro' : '') }, h('p', null, h('b', null, nome), h('span', null, quanto)), h('div', { class: 'barra', 'aria-hidden': 'true' }, h('i', { class: 'si', style: `width:${Math.min(100, ora / tutto * 100)}%` }), h('i', { class: 'soglia', style: `left:${Math.min(99.5, serve / tutto * 100)}%` })));
 }
 function Seduta(a) {
-  const c = S.conta(a), p = S.prezzoConvincere(g), rischio = S.rischioDoppia(g, a.id);
+  const c = S.conta(a), p = S.prezzoConvincere(g), rischio = S.rischioDoppia(g, a.id), gia = (a.esito || c.valida) && S.decisa(g, a.id);
   const testa = h('header', { key: 'testa' }, h('h2', null, t(`delibere.${a.id}.nome`)), h('p', { class: 'nota' }, t(g.convocazioni === 1 ? 'assemblea.apre' : 'assemblea.apre2')));
   if (a.esito) { const e = a.esito, id = a.id, passata = ['approvata', 'doppia', 'vizio'].includes(e.tipo); return [testa, h('section', { key: 'esito', class: 'esito ' + e.tipo }, h('p', { class: 'grande' }, t('assemblea.esiti.' + e.tipo)), h('p', null, t('ui.esitoVoto', { favore: num(e.favore), contro: num(e.contro) })), !passata && mancava(e, a) && h('p', null, mancava(e, a)),
-    passata && h('p', null, h('b', null, t('ui.effetto') + ': '), t(`delibere.${id}.desc`)), e.tipo === 'doppia' && esiste(`delibere.${id}.contro`) && h('p', null, h('b', null, t('ui.controeffetto') + ': '), t(`delibere.${id}.contro`)), e.tipo === 'doppia' && rischio && h('p', null, t('ui.doppia.esito', { ...rischio, contro: num(e.contro) })),
-    Bottone(t('ui.chiudi'), () => { fai(S.chiudi); if (g.fase === 'collaudo') { collaudoRiga = 0; prossimaRiga = performance.now() + 900; } }, true, { 'data-azione': 'chiudi' }))]; }
+    passata && h('p', null, h('b', null, t('ui.effetto') + ': '), t(`delibere.${id}.desc`)), e.tipo === 'doppia' && esiste(`delibere.${id}.contro`) && h('p', null, h('b', null, t('ui.controeffetto') + ': '), t(`delibere.${id}.contro`)), e.tipo === 'doppia' && rischio && h('p', null, t('ui.doppia.esito', { ...rischio, contro: num(e.contro) })), e.tipo === 'doppia' && gia && h('p', null, t('ui.decisa.esito')),
+    Bottone(t('ui.chiudi'), () => { if (id === 'demolizione') { collaudoRiga = 0; prossimaRiga = performance.now() + 900; } fai(S.chiudi); }, true, { 'data-azione': 'chiudi' }))]; }
   const veri = a.presenti.filter(x => !x.eccede), quotePossibili = (B.DELIBERE.find(d => d.id === a.id).costo.quote || 0) > 0;
   return [testa,
     g.convocazioni <= 3 && h('p', { key: 'regola', class: 'nota' }, t('ui.servonoVoti', { soglia: a.soglia })),
-    h('section', { key: 'conto', class: 'voto' }, Misura(t('ui.misuraMillesimi'), c.favore, a.soglia, Math.max(c.valore, a.soglia * 1.15)), Misura(t('ui.misuraTeste'), c.si, Math.floor(c.teste / 2) + 1, c.teste), rischio && Misura(t('ui.doppia.misura'), c.contro, rischio.no, Math.max(c.valore, rischio.no * 1.15), true),
-      h('p', { class: 'verdetto' }, rischio && c.doppia ? t('ui.doppia.verdetto', rischio) : t('ui.verdetto.' + (!c.valida ? 'deserta' : a.id === 'demolizione' ? 'doppia' : c.passa ? 'passa' : 'respinta'), { teste: B.ASSEMBLEA.teste, soglia: B.ASSEMBLEA.soglia }))),
-    h('div', { key: 'voti', class: 'fila' }, Bottone(t('ui.vota'), () => fai(S.vota), true, { 'data-azione': 'vota', class: (c.passa && !(rischio && c.doppia)) || (a.id === 'demolizione' && c.valida) ? 'pronto' : null }), Bottone(t('ui.sfinisci'), () => fai(S.sfinisci), g.r.verbali >= B.ASSEMBLEA.sfinire, { 'data-azione': 'sfinisci' }, h('span', { class: 'desc' }, t('ui.sfinisciDesc', { n: B.ASSEMBLEA.noia })), h('span', { class: 'costo' }, B.ASSEMBLEA.sfinire + ' ' + t('risorse.verbali')))),
-    Doppia(a.id, true),
-    h('section', { key: 'pres' }, h('h3', null, t('ui.presenti')), quotePossibili && h('p', { class: 'nota' }, t('ui.corrompiNota')), h('ul', { class: 'presenti' }, veri.map(x => { const nome = grezzo('condomini.' + x.u), prezzo = S.prezzoCorrompere(g, x);
+    h('section', { key: 'conto', class: 'voto' }, gia ? ['ui.misuraMillesimi', 'ui.doppia.misura'].map(k => Misura(t(k), gia.meta, gia.meta, gia.tutto, false, t('ui.decisa.conto', { meta: num(gia.meta), tutto: num(gia.tutto) }))) : [Misura(t('ui.misuraMillesimi'), c.favore, a.soglia, Math.max(c.valore, a.soglia * 1.15)), Misura(t('ui.misuraTeste'), c.si, Math.floor(c.teste / 2) + 1, c.teste), rischio && Misura(t('ui.doppia.misura'), c.contro, rischio.no, Math.max(c.valore, rischio.no * 1.15), true)],
+      h('p', { class: 'verdetto' }, rischio && c.doppia ? t('ui.doppia.verdetto', rischio) : gia ? t('ui.decisa.verdetto') : t('ui.verdetto.' + (!c.valida ? 'deserta' : c.passa ? 'passa' : 'respinta'), { teste: B.ASSEMBLEA.teste, soglia: B.ASSEMBLEA.soglia }))),
+    h('div', { key: 'voti', class: 'fila' }, Bottone(t('ui.vota'), () => fai(S.vota), true, { 'data-azione': 'vota', class: (c.passa && !(rischio && c.doppia)) || (a.id === 'demolizione' && c.valida) ? 'pronto' : null }), !gia && Bottone(t('ui.sfinisci'), () => fai(S.sfinisci), g.r.verbali >= B.ASSEMBLEA.sfinire, { 'data-azione': 'sfinisci' }, h('span', { class: 'desc' }, t('ui.sfinisciDesc', { n: B.ASSEMBLEA.noia })), h('span', { class: 'costo' }, B.ASSEMBLEA.sfinire + ' ' + t('risorse.verbali')))),
+    Doppia(a.id, true), gia && Decisa(a.id),
+    h('section', { key: 'pres' }, h('h3', null, t('ui.presenti')), quotePossibili && !gia && h('p', { class: 'nota' }, t('ui.corrompiNota')), h('ul', { class: 'presenti' }, veri.map(x => { const nome = grezzo('condomini.' + x.u), prezzo = S.prezzoCorrompere(g, x);
       return h('li', { key: x.u, class: x.s > 0 ? 'si' : x.s < 0 ? 'no' : 'boh', 'data-unita': x.u }, h('span', { class: 'chi' }, h('b', null, nome), h('span', { class: 'desc' }, `${t('ui.vale', { u: x.u, m: x.m })}, ${t('ui.opinione.' + x.s, { u: x.u })}${x.p < 50 ? `, ${t('ui.pazienza')} ${x.p}` : ''}${x.noto && x.s <= 0 ? ', ' + t('ui.noto') : ''}`)),
-        x.s <= 0 && x.u !== 6 && h('span', { class: 'fila' }, Bottone(x.sentito ? t('ui.sentito', { u: x.u }) : t('ui.convinci'), () => fai(S.convinci, x.u), !x.sentito && g.r.pettegolezzi >= p, { 'data-azione': 'convinci', 'aria-label': `${t('ui.convinci')} ${nome}, ${p} ${t('risorse.pettegolezzi')}` }, !x.sentito && h('span', { class: 'desc' }, t(S.dopoConvinto(x) > 0 ? 'ui.diventa' : 'ui.diventaPoco', { u: x.u, come: t('ui.opinione.' + S.dopoConvinto(x), { u: x.u }) })), !x.sentito && h('span', { class: 'costo' }, num(p) + ' ' + t('risorse.pettegolezzi'))),
+        x.s <= 0 && x.u !== 6 && !gia && h('span', { class: 'fila' }, Bottone(x.sentito ? t('ui.sentito', { u: x.u }) : t('ui.convinci'), () => fai(S.convinci, x.u), !x.sentito && g.r.pettegolezzi >= p, { 'data-azione': 'convinci', 'aria-label': `${t('ui.convinci')} ${nome}, ${p} ${t('risorse.pettegolezzi')}` }, !x.sentito && h('span', { class: 'desc' }, t(S.dopoConvinto(x) > 0 ? 'ui.diventa' : 'ui.diventaPoco', { u: x.u, come: t('ui.opinione.' + S.dopoConvinto(x), { u: x.u }) })), !x.sentito && h('span', { class: 'costo' }, num(p) + ' ' + t('risorse.pettegolezzi'))),
           quotePossibili && Bottone(t('ui.corrompi'), () => fai(S.corrompi, x.u), g.r.quote >= prezzo, { 'data-azione': 'corrompi', 'aria-label': `${t('ui.corrompi')} ${nome}, ${prezzo} ${t('risorse.quote')}` }, h('span', { class: 'costo' }, num(prezzo) + ' ' + t('risorse.quote'))))); }),
       c.eccesso > 0 && h('li', { key: 'ecc', class: 'oltre' }, h('span', { class: 'chi' }, h('b', null, num(c.eccesso)), ' ' + t('ui.eccedenti')))))];
 }
@@ -251,7 +256,7 @@ function Buio() {
 function Collaudo() {
   const l = Z.lascito(g), tutte = [...grezzo('collaudo.righe'), t('collaudo.fondamenta', { n: l.fondamenta, p: l.fondamenta * 10 }), t('collaudo.crediti', { n: l.crediti }), l.rancori ? t('collaudo.rancori', { n: l.rancori }) : t('collaudo.nessunRancore')];
   if (collaudoRiga < tutte.length && performance.now() >= prossimaRiga) { annunci.textContent = tutte[collaudoRiga]; prossimaRiga = performance.now() + 900 + tutte[collaudoRiga].length * 22; collaudoRiga++; }
-  return h('main', { key: 'coll', class: 'scena' }, h('div', { class: 'racconto' }, tutte.slice(0, collaudoRiga).map((r, i) => h('p', { key: i, class: 'riga nuova' + (i >= tutte.length - 3 ? ' lascito' : '') }, r))),
+  return h('main', { key: 'coll', class: 'scena' }, h('div', { class: 'racconto recente' }, tutte.slice(0, collaudoRiga).map((r, i) => h('p', { key: i, class: 'riga nuova' + (i >= tutte.length - 3 ? ' lascito' : i < collaudoRiga - 1 ? ' scorsa' : '') }, r)).reverse()),
     h('div', { class: 'pulsanti' }, collaudoRiga >= tutte.length && Bottone(t('collaudo.firma'), () => { Z.ristruttura(g); Diario?.partita(g, 'ristrutturata'); righe = []; coda = []; giaVisti = []; letti = g.scritti; luce = false; scheda = 'scala'; salva(); disegna(); scrollTo(0, 0); }, true, { 'data-azione': 'firma' })));
 }
 function schedeAperte() { return ['scala', g.aperti.length >= 3 && 'interni', g.aperti.length >= 6 && 'assemblea', g.delibere.includes('cantine') && 'cantine', g.delibere.includes('civico14') && 'civico14', g.ciclo > 1 && 'abusi'].filter(Boolean); }
@@ -259,7 +264,7 @@ function Palazzo() {
   const D = { f: E.flussi(g), t: E.tetti(g) }, aperte = schedeAperte(), verbale = scheda === 'assemblea' && g.assemblea ? g.assemblea.verbale : []; if (!aperte.includes(scheda)) scheda = 'scala';
   const vista = { scala: Scala, interni: Interni, assemblea: Assemblea, cantine: Cantine, civico14: Civico, abusi: Abusi }[scheda](D);
   return h('div', { key: 'palazzo', class: 'palazzo' + (performance.now() - entrato < 1500 ? ' entra' : '') + (g.aperti.length < 3 ? ' ampio' : '') + (scheda === 'cantine' && g.cantina && !g.cantina.esito ? ' in-cantina' : scheda === 'assemblea' && g.assemblea && !g.assemblea.esito ? ' in-seduta' : '') }, h('header', { key: 'capo', class: 'capo' }, h('h1', null, t('ui.titolo')), h('p', { class: 'sintesi' }, `${num(E.popolazione(g))} ${t(E.popolazione(g) === 1 ? 'ui.condomino' : 'ui.condomini')}`, g.convocazioni > 0 ? `, ${num(g.millesimi)} ${t('ui.millesimi')}` : ''), aperte.length > 1 && h('nav', { class: aperte.length > 4 ? 'fitta' : null }, aperte.map(s => h('button', { key: s, type: 'button', 'aria-current': s === scheda ? 'page' : null, 'data-scheda': s, onclick: () => { scheda = s; viste.add(s); disegna(); scrollTo(0, 0); } }, t('ui.schede.' + s), !viste.has(s) && h('span', { class: 'punto', 'aria-label': t('ui.novita') }))))),
-    Risorse(D), h('main', { key: 'm-' + scheda, class: 'vista' }, vista),
+    Risorse(D), h('main', { key: 'm-' + scheda, class: 'vista' }, vista, !g.assemblea && !g.cantina && (scheda === 'scala' ? g.aperti.length >= 3 && g.ciclo === 1 && Rileggi('interni') : NOVITA.includes(scheda) && Rileggi(scheda))),
     h('aside', { key: 'reg', class: 'registro', 'aria-label': t('ui.registro') }, verbale.map((r, i) => Frase({ key: 'v' + i, class: 'riga nuova' + (i < verbale.length - 1 ? ' scorsa' : '') }, 'v' + i, r.k, t(r.k, r.p))).reverse(), Righe()),
     h('footer', { key: 'piede' }, h('button', { type: 'button', 'data-azione': 'luce', onclick: spegni }, t(document.body.classList.contains('notte') ? 'ui.accendi' : 'ui.spegni')), h('button', { type: 'button', 'data-azione': 'opzioni', onclick: opzioni }, t('ui.opzioni'))));
 }
@@ -289,6 +294,22 @@ const Finestra = (titolo, corpo) => monta(finestra, [h('h2', { id: 'finestra-tit
 function apri(titolo, ...corpo) { dettaglio = null; Diario?.scrivi('FINESTRA', titolo); Finestra(titolo, corpo); if (!finestra.open) finestra.showModal(); finestra.firstElementChild.focus(); finestra.scrollTop = 0; }
 const chiudi = () => finestra.close();
 const avviso = testo => apri(t('ui.titolo'), h('p', null, testo), Bottone(t('assenza.firma'), chiudi));
+// Ogni meccanica nuova si presenta una volta: prima perché esiste, nella storia, poi come funziona. Si rilegge dalla sua scheda.
+const NOVITA = ['interni', 'assemblea', 'cantine', 'civico14'], PASSI = { civico14: 'ui.passi14' }, detta = k => g.usati.includes('·s:' + k), comparsa = k => g.fase === 'scala' && schedeAperte().includes(k);
+let chiusaAlle = 0; finestra.addEventListener('close', () => { chiusaAlle = performance.now(); });
+function presenta() {
+  const ora = performance.now(); if (finestra.open || document.hidden || g.fase !== 'scala' || g.assemblea || g.cantina || coda.length || !radice.querySelector('.palazzo') || ora < prossimaRiga + 600 || ora < chiusaAlle + 600) return;
+  const k = NOVITA.find(k => comparsa(k) && !detta(k)); if (k) { g.usati.push('·s:' + k); salva(); Spiega(k); }
+}
+function giaSpiegate() { // partite cominciate prima dei riquadri: quello che è già aperto non si ripresenta tutto insieme
+  if (g.usati.includes('·spiega')) return; g.usati.push('·spiega'); for (const k of NOVITA) if ((comparsa(k) || g.ciclo > 1 || g.fase === 'collaudo') && !detta(k)) g.usati.push('·s:' + k);
+}
+function Spiega(k) {
+  const K = 'ui.spiega.' + k + '.';
+  apri(t(K + 'titolo'), h('p', { class: 'riga' }, t(K + 'storia')), h('h3', null, t('ui.spiega.come')), h('ol', { class: 'passi' }, grezzo(PASSI[k] || K + 'passi').map((x, i) => h('li', { key: i }, x))),
+    h('div', { class: 'fila' }, Bottone(t(K + 'vai'), () => { chiudi(); vai(k === 'interni' ? 'scala' : k); }, true, { 'data-azione': 'spiegaVai', class: 'pronto' }), Bottone(t('ui.spiega.capito'), chiudi, true, { 'data-azione': 'capito' })));
+}
+const Rileggi = k => h('p', { key: 'rileggi-' + k, class: 'rileggi' }, Bottone(t('ui.spiega.rileggi'), () => Spiega(k), true, { 'data-azione': 'spiega-' + k }));
 function spegni() { const n = document.body.classList.toggle('notte'); F.preferenza.scrivi('notte', n ? '1' : ''); disegna(); }
 function fineCiclo() { if (g.ciclo !== 2 || g.usati.includes('·fine')) return; g.usati.push('·fine'); apri(t('fine.titolo'), h('p', { class: 'riga' }, t('fine.testo')), Bottone(t('fine.continua'), chiudi, true, { 'data-azione': 'continua' })); salva(); }
 function opzioni() {
@@ -327,7 +348,7 @@ function verbaleAssenza(r) {
 /* ---------- tempo ---------- */
 const seme = () => (Date.now() ^ (Math.random() * 2 ** 31)) >>> 0;
 function adotta(d, motivo) { // sostituisce la partita in corso
-  fermo = false; if (risale) { clearInterval(risale); risale = null; } g = d.stato; ultimo = d.ultimo; collaudoRiga = 0; Diario?.partita(g, motivo); viste.clear(); viste.add('scala'); schedeAperte().forEach(s => viste.add(s));
+  fermo = false; if (risale) { clearInterval(risale); risale = null; } g = d.stato; ultimo = d.ultimo; collaudoRiga = 0; giaSpiegate(); Diario?.partita(g, motivo); viste.clear(); viste.add('scala'); schedeAperte().forEach(s => viste.add(s));
   scheda = g.cantina ? 'cantine' : g.assemblea ? 'assemblea' : 'scala'; rientra(); scrollTo(0, 0);
 }
 const adesso = () => Date.now() / 1000;
@@ -342,7 +363,7 @@ function battito() {
   if (fermo) return; const via = Math.floor(adesso() - ultimo);
   if (via < -5) ultimo = adesso(); else if (via >= B.VERBALE_DOPO) return rientra();
   else if (via >= 1) { ultimo += via; if (g.fase !== 'collaudo') E.avanza(g, via); if (!document.hidden) { E.presente(g, via); Diario?.secondo(g, via, scheda); } raccogli(); if ((daSalvare += via) >= 10) { daSalvare = 0; salva(); } }
-  mostra(performance.now()); disegna();
+  mostra(performance.now()); disegna(); presenta();
 }
 
 addEventListener('keydown', e => {
