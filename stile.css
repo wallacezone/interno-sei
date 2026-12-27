@@ -93,7 +93,7 @@ textarea { width: 100%; font: .875rem/1.4 ui-monospace, Menlo, monospace; color:
   .risorse dl { display: grid; grid-template-columns: 1.3fr 1fr 1.1fr 1fr; gap: .3rem .4rem; white-space: nowrap; } .risorse dl > div { display: block; border: 0; padding: 0; line-height: 1.25; font-size: .8125rem; } .risorse dd { text-align: left; } .risorse dd span, .ritmo { font-size: .75rem; }
   /* in seduta contano tre risorse e la barra del voto; in cantina solo la mappa e le frecce */
   .in-seduta .risorse div:not([data-risorsa="pettegolezzi"], [data-risorsa="verbali"], [data-risorsa="quote"]) { display: none; } .in-seduta .voto { position: sticky; top: calc(var(--testi) + 3.8rem); z-index: 1; background: var(--muro); margin: 0 -1rem; padding: .5rem 1rem; border-bottom: 1px solid var(--linea); }
-  .in-seduta .voto:has(.contro) .barra { display: none; } .in-seduta .voto:has(.contro) .misura { margin-bottom: .1rem; } /* tre misure: bastano i numeri */
+  .in-seduta .voto:has(.contro) { padding: .3rem 1rem; line-height: 1.3; } .in-seduta .voto:has(.contro) .barra { height: .4rem; } .in-seduta .voto:has(.contro) .barra .soglia { top: -.2rem; height: calc(100% + .4rem); } .in-seduta .voto:has(.contro) .misura { margin-bottom: .3rem; } /* tre misure: barre sottili, per non coprire i pulsanti */
   .in-cantina .risorse, .in-cantina .registro, .in-cantina .sintesi, .in-cantina h1 { display: none; } .in-cantina .sotto { gap: .4rem; }
   /* le battute stanno in alto, dov'erano al buio, e restano in vista. Finché il palazzo è vuoto hanno lo stesso spazio di prima.
      Scorrendo si stringono, e il margine compensa: il resto della pagina non si sposta. */
